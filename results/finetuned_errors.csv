@@ -1,0 +1,16 @@
+id,task,message,reference,finetuned_output,valid_format,lenient_correct,cause (data/model/training),explanation
+te-0056,math,A team dinner costs 214. They add a 15% tip and split the bill equally between 4 people. How much does each person pay?,"With tip: 214 x 1.15 = 246.10
+Each: 246.10 / 4 = 61.53
+Answer: 61.53","With tip: 214 x 1.15 = 244.10
+Each: 244.10 / 4 = 61.03
+Answer: 61.03",1,0,model (+ data),"Arithmetic slip in the first step: 214 x 1.15 = 244.10 (correct 246.10). The next step is consistent with the wrong value (244.10/4 = 61.03), so the procedure and format were learned; only the multi-digit multiplication failed. A 1.5B model doing the whole multiplication in one short line is the weak point. The training format ('short working') leaves no room to break it down, and x1.15 is the rarest tip in training (11 of 62 dinner problems). The base model, writing long step-by-step working, got this item right."
+te-0072,math,"A support bot handled 76, 97 and 67 chats on three days. What is the average number of chats per day?","Sum: 76 + 97 + 67 = 240
+Average: 240 / 3 = 80
+Answer: 80","Sum: 76 + 97 + 67 = 230
+Average: 230 / 3 = 76.67
+Answer: 76.67",1,0,model (+ data),"Addition carry error: 76 + 97 + 67 = 230 (correct 240); the division that follows is right for 230 (76.67). Every one of the 54 'average chats' training problems has a whole-number answer, so a non-integer average is a pattern the model never saw. It is a free self-check the model doesn't use. Base model: correct (80)."
+te-0104,math,A team dinner costs 275. They add a 15% tip and split the bill equally between 7 people. How much does each person pay?,"With tip: 275 x 1.15 = 316.25
+Each: 316.25 / 7 = 45.18
+Answer: 45.18","With tip: 275 x 1.15 = 306.25
+Each: 306.25 / 7 = 43.75
+Answer: 43.75",1,0,model (+ data),"Multiplication off by exactly 10: 275 x 1.15 = 306.25 (correct 316.25), then 306.25/7 = 43.75 is right for that value. Same failure as te-0056 (x1.15, a carry in the tens digit). Base model reached 45.1786 (about 45.18) in long working but was cut off at the 256-token limit before its final line."

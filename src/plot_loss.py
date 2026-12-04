@@ -50,7 +50,9 @@ if __name__ == "__main__":
     spe = best = None
     if summary.exists():
         s = json.loads(summary.read_text())
-        spe = s["data"]["steps_per_epoch"]
+        # derive from the steps actually run (the summary of the reported run says 89;
+        # the Trainer really ran 88 per epoch: 355 batches // 4 accumulation)
+        spe = round(s["results"]["global_steps"] / s["hyperparameters"]["epochs"])
         ck = s["results"].get("best_checkpoint") or ""
         best = int(ck.rstrip("/").split("-")[-1]) if ck else None
     root = Path(__file__).resolve().parents[1]

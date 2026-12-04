@@ -1,0 +1,74 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "LoRA (PEFT), loss on assistant tokens only",
+  "hyperparameters": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "epochs": 2.0,
+    "max_steps": -1,
+    "per_device_batch_size": 4,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 16,
+    "max_len": 512,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "optimizer": "adamw_torch",
+    "precision": "bf16",
+    "gradient_checkpointing": false,
+    "base_fp32": false,
+    "seed": 42,
+    "eval_every_steps": 10,
+    "checkpoint_selection": "lowest validation loss"
+  },
+  "data": {
+    "train_rows": 1418,
+    "val_rows": 159,
+    "max_tokens_per_row": 197,
+    "truncated_rows": 0,
+    "steps_per_epoch": 89
+  },
+  "params": {
+    "trainable": 18464768,
+    "total": 1562179072
+  },
+  "results": {
+    "global_steps": 176,
+    "train_loss_mean": 0.025321162014444617,
+    "best_checkpoint": "/content/repo/outputs/qwen2.5-1.5b-lora/checkpoints/checkpoint-140",
+    "best_val_loss": 0.0024377265945076942,
+    "final_eval": {
+      "eval_loss": 0.0024377265945076942,
+      "eval_runtime": 42.6357,
+      "eval_samples_per_second": 3.729,
+      "eval_steps_per_second": 0.938,
+      "epoch": 1.991549295774648
+    }
+  },
+  "hardware": {
+    "gpu": "Tesla T4",
+    "gpu_total_memory_gb": 14.56,
+    "peak_memory_allocated_gb": 7.59,
+    "peak_memory_reserved_gb": 8.12,
+    "train_time_seconds": 2503.7
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "cuda": "13.0"
+  }
+}

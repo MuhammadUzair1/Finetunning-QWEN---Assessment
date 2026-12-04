@@ -2,7 +2,7 @@
 
 Practical task for *Data Scientist (AI Training & Dataset Engineering)*. Base model **Qwen2.5-1.5B-Instruct**, fine-tuned with **LoRA** on a free Colab T4. Four tasks: `intent`, `extraction`, `tool_call`, `math`.
 
-> **Results at a glance** (200 test items, strict exact match): base **⏳ %** → fine-tuned **⏳ %**. Full table in [§ C](#c-evaluation).
+> **Results at a glance** (200 test items, strict exact match): base **49.0%** → fine-tuned **98.5%** (+49.5 points, 95% CI [+42.5, +56.5], McNemar p < 0.001). Extraction, intent and tool_call reach 100%; math 94%. Most of the gain is following the output format and conventions; arithmetic did not improve, and all 3 remaining errors are arithmetic slips. Full table and analysis in [§ C](#c-evaluation).
 > Cleaning: 2,000 raw rows → **1,577 kept** (1,418 train / 159 validation). **562 rows were removed, fixed or masked** (423 removed, 88 fixed, 51 masked). Every one is listed in [`removed_rows.csv`](removed_rows.csv).
 
 ## Repository map
@@ -125,13 +125,26 @@ Intent labels range from 32 (`product_question`) to 56 (`refund_request`).
 | Rank / alpha / dropout | r=16, alpha=32, dropout 0.05 | Plenty for four narrow, templated output formats; a higher rank adds capacity to overfit 1.4k rows |
 | Learning rate | 2e-4, cosine, 5% warmup | Standard LoRA learning rate at this scale |
 | Epochs | 2, **best checkpoint by validation loss** (eval every 10 steps) | A first run reached validation loss 0.006 after only 0.34 epochs (the formats are templated), so 3 epochs only added time and risk of overfitting. 2 epochs still show whether validation loss turns back up. |
-| Batch | 4 × grad-accum 4 = 16 → 89 steps/epoch | Stable gradients with a small dataset. Per-device batch 4 because the fp32 logits over the 151,936-token vocabulary dominate memory (see below) |
+| Batch | 4 × grad-accum 4 = 16 → 88 optimizer steps/epoch, 176 in total | Stable gradients with a small dataset. Per-device batch 4 because the fp32 logits over the 151,936-token vocabulary dominate memory (see the AI usage report) |
 | Context length | 512 | The longest training row is 197 tokens including the system prompt (median 122; longest test prompt 152), so 512 never truncates; `train.py` counts truncated rows (0) |
 | Loss | Assistant tokens only (prompt labels = -100); `<|im_end|>` is part of the target | Learn the answers, not to copy the prompts; learn to stop |
-| Precision | fp16 base, fp32 LoRA weights, fp16 mixed precision (T4 has no bf16) | |
+| Precision | **bf16 mixed precision, emulated on the T4** (frozen base in bf16, LoRA weights in fp32) | The plan was fp16, because the T4 has no native bf16. But `torch.cuda.is_bf16_supported()` returns True on a T4 in recent PyTorch (it counts software emulation), so the script picked bf16. The run is numerically fine but slow (~14 s/step). Testing compute capability ≥ 8 would have chosen native fp16 and roughly halved the time. Reported as it actually ran. |
 | Seed | 42 (data order, LoRA init, dropout) | |
 
-**Run record** (from [`outputs/qwen2.5-1.5b-lora/training_summary.json`](outputs/qwen2.5-1.5b-lora/training_summary.json)): GPU **⏳**, peak memory **⏳ GB**, training time **⏳ min**, best checkpoint step **⏳**, best validation loss **⏳**.
+**Run record** (from [`outputs/qwen2.5-1.5b-lora/training_summary.json`](outputs/qwen2.5-1.5b-lora/training_summary.json)):
+
+| | |
+| --- | --- |
+| GPU | Tesla T4 (14.56 GB usable), Colab free tier, one GPU |
+| Peak memory | 7.59 GB allocated / 8.12 GB reserved |
+| Training time | 2,504 s ≈ **41.7 min** for 176 steps (2 epochs) |
+| Trainable parameters | 18,464,768 of 1,562,179,072 (**1.18%**) |
+| Best checkpoint | **step 140** (epoch 1.6), validation loss **0.00244**; the last step (176) has the same 0.00244 |
+| Mean training loss | 0.0253 (pulled up by the first ~20 steps) |
+| Inference (200 items, batch 16) | base 478 s, fine-tuned 142 s |
+| Software | Python 3.13, torch 2.14.1+cu130, transformers 4.51.3, peft 0.15.2 |
+
+The cleaned data used on Colab is byte-identical to the documented data: all five sha256 checksums in `reports/cleaning_report.md` match. The adapter (`outputs/qwen2.5-1.5b-lora/adapter/`, 72 MB) is not committed; it can be rebuilt with the notebook.
 
 ![loss curve](results/loss_curve.png)
 
@@ -156,13 +169,64 @@ Every task has exactly one correct answer, so a near-miss (a wrong order id, a t
 
 ### Results
 
-⏳ *Filled in from [`results/results_table.md`](results/results_table.md) after the Colab run.*
+| Task | n | Base strict % [95% CI] | Fine-tuned strict % [95% CI] | Diff (pp) [95% CI] | McNemar p (only-base / only-FT) | Base lenient % | FT lenient % | Base valid format % | FT valid format % |
+| --- | ---: | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| extraction | 50 | 0.0 [0.0, 0.0] | **100.0** [100.0, 100.0] | +100.0 [+100.0, +100.0] | <0.001 (0 / 50) | 26.0 | 100.0 | 0.0 | 100.0 |
+| intent | 50 | 88.0 [78.0, 96.0] | **100.0** [100.0, 100.0] | +12.0 [+4.0, +22.0] | 0.031 (0 / 6) | 88.0 | 100.0 | 100.0 | 100.0 |
+| math | 50 | 22.0 [12.0, 34.0] | **94.0** [86.0, 100.0] | +72.0 [+58.0, +84.0] | <0.001 (1 / 37) | 94.0 | 94.0 | 22.0 | 100.0 |
+| tool_call | 50 | 86.0 [76.0, 94.0] | **100.0** [100.0, 100.0] | +14.0 [+6.0, +24.0] | 0.016 (0 / 7) | 96.0 | 100.0 | 90.0 | 100.0 |
+| **overall** | 200 | **49.0** [42.0, 56.0] | **98.5** [96.5, 100.0] | **+49.5** [+42.5, +56.5] | <0.001 (1 / 100) | 76.0 | 98.5 | 53.0 | 100.0 |
+
+Field accuracy (lenient parse): extraction product 26% → 100%, quantity / city / date 100% → 100%; tool_call tool name 100% → 100%, arguments 96% → 100%. Source: [`results/results_table.md`](results/results_table.md), [`results/metrics.json`](results/metrics.json). Re-scoring `predictions.jsonl` locally gives identical numbers.
+
+**How to read it.** The headline gain (+49.5 points) is real, but most of it is **format and convention**, not new abilities. The strict vs lenient columns plus the hand check show this per task:
+
+| Task | What fine-tuning actually changed |
+| --- | --- |
+| extraction | The base model never follows "Reply with JSON only": all 50 answers are in ``` fences with pretty-printed JSON. It also writes the product in the plural ("docking stations"). If the fences and the singular convention are forgiven, **48/50 base answers are right**. So the 0% → 100% gain is about the output contract and dataset conventions; extracting quantity, city and date was already there (100% field accuracy). |
+| tool_call | 5 base answers are right but fenced. 2 are real errors: the base model invents currency codes ("SR" for SAR, "AE" for AED). Fine-tuning fixed both kinds. |
+| intent | **The only genuine understanding gain** on the strict metric. The base model confuses intents in 6/50 (e.g. "tracking hasn't changed" → `refund_request`, "extra fee on my invoice" → `product_question`); the fine-tuned model gets 50/50. With n=50 this is significant at p=0.031, but not after a Bonferroni correction for 4 tasks (threshold 0.0125). Directionally clear, statistically modest. |
+| math | **No gain in arithmetic.** Base and fine-tuned both get 47/50 by final number (lenient). One base "miss" is actually a lenient-metric false negative (see the hand check), so the base model is right 48/50 by content. Fine-tuning won on the required `Answer:` line format (22% → 100% valid), but **traded the base model's long step-by-step working for the short training format, and lost some arithmetic accuracy with it**. All 3 fine-tuned errors are on items the base model's long working got right or nearly right. |
+
+Two side effects worth knowing: fine-tuned outputs are shorter (median 30 vs 46 tokens) and inference was **3.4× faster** (142 s vs 478 s for 200 items). And 11 base math answers were **cut off at the 256-token limit**. That slightly disadvantages the base model on lenient math, but not on strict, where it fails the format anyway.
 
 ### Hand check (30 items)
-⏳ [`results/hand_check_sample.csv`](results/hand_check_sample.csv): 30 items stratified by task (8/8/7/7, seed 42), each read by hand to check the automatic score.
+[`results/hand_check_sample.csv`](results/hand_check_sample.csv): 30 items stratified by task (8 intent / 8 extraction / 7 tool_call / 7 math, seed 42). For each one I read both outputs and judged correctness against the task's instruction. **The automatic strict score agreed with my judgement on 30/30 items, for both models.**
 
-### 10 fine-tuned errors explained
-⏳ [`results/finetuned_errors.csv`](results/finetuned_errors.csv)
+| What I saw | Count |
+| --- | ---: |
+| Base items that fail strict only because of format or convention (fences, plural product, no `Answer:` line) | 15 |
+| Real base errors (wrong intent; truncated math) | 2 |
+| Base `Answer: 843.2` vs reference 843.20, correctly accepted by the 0.01 tolerance | 1 |
+
+So strict is correct *as a measure of following the instruction*, but it understates the base model's *content* ability. That's why the lenient column and the "how to read it" table above exist.
+
+Outside the sample, while looking at errors, I found one **false negative in the lenient metric**. On te-0189 the base model's answer is correct (4800), but the lenient fallback takes the *last* number in the text, which was the "2" of "in 2 hours". I report it instead of changing the metric after seeing the results; the primary (strict) metric is unaffected.
+
+### Errors the fine-tuned model made
+The fine-tuned model got **only 3 of 200 items wrong**, so the 10 errors the brief asks for don't exist. I explain all 3 ([`results/finetuned_errors.csv`](results/finetuned_errors.csv)), then 7 of the most instructive **base-model** errors that fine-tuning fixed, clearly labelled, so the data/model/training analysis still covers 10 answers.
+
+**All 3 fine-tuned errors (math):**
+
+| id | Problem | Fine-tuned output | Correct | Cause |
+| --- | --- | --- | --- | --- |
+| te-0056 | dinner 214, 15% tip, 4 people | `214 x 1.15 = 244.10` → 61.03 | 246.10 → **61.53** | **Model** (multi-digit multiplication in one step) **+ data** (×1.15 is the rarest tip: 11 of 62 dinner rows; the short working format leaves no room to break the multiplication down). The next step is consistent with the wrong value, so the *procedure* was learned. Base model: correct. |
+| te-0072 | average of 76, 97, 67 | `76 + 97 + 67 = 230` → 76.67 | 240 → **80** | **Model** (carry error, off by 10) **+ data signal ignored**: all 54 "average" training problems have whole-number answers, so 76.67 is a never-seen pattern that should have flagged the mistake. Base model: correct. |
+| te-0104 | dinner 275, 15% tip, 7 people | `275 x 1.15 = 306.25` → 43.75 | 316.25 → **45.18** | **Model + data**: the same ×1.15 tens-digit carry error as te-0056; the division that follows is right for its wrong value. Base model: reached 45.18 but was cut off at 256 tokens. |
+
+None of these is a **training** failure: the format is perfect, losses are low, and there's no sign of over- or under-fitting. The fix is in the data design: allow longer working that breaks multiplication down (e.g. `214 x 1.15 = 214 + 32.10 = 246.10`), add more ×1.15 and carry-heavy examples, or give the model a calculator tool. A 3B model would also help (Q3).
+
+**7 base errors that fine-tuning fixed** (supplementary, so 10 answers are analysed in all):
+
+| id | Base output | Correct | Cause → why fine-tuning fixed it |
+| --- | --- | --- | --- |
+| te-0018 | `refund_request` for "Tracking for #M85635 hasn't changed in 13 days" | `order_status` | **Model** (zero-shot label boundaries) → the training data teaches the label taxonomy |
+| te-0102 | `product_question` for "extra fee on my invoice" | `billing_issue` | **Model** (same) |
+| te-0071 | `"to": "SR"` for Saudi riyals | `SAR` | **Model** (invents an ISO code) → 113 currency rows teach the codes |
+| te-0074 | `"from": "AE"` for UAE dirhams | `AED` | **Model** (same) |
+| te-0006 | ``` fenced, `"product": "docking stations"` | compact, `docking station` | **Data convention** (singular product name, no fences): unknowable zero-shot, learned from the data |
+| te-0132 | average of "31, 143 and 120" = **10,802** | 98 | **Model**: read "31, 143" as the number 31,143 (comma taken as a thousands separator) |
+| te-0054 | long LaTeX working, cut off at `= 1197.` | 1197.90 | **Evaluation setting**: 256-token limit + verbose base style; the fine-tuned model's short format avoids it |
 
 ---
 
@@ -235,11 +299,37 @@ With 2× GPU memory (e.g. an A100 40 GB or L4×2) I would:
 
 I would not lengthen the context, because the data doesn't need it.
 
-**4. What the loss curves say; any overfitting?** ⏳ *(after the run)*
+**4. What the loss curves say; any overfitting?**
+- **Fast convergence.** Validation loss falls from 0.077 (step 10) to 0.008 by step 20, about 0.2 epochs. The outputs are short and templated, so the model learns the formats almost at once.
+- **Then a long plateau.** Validation loss drifts from ~0.004 to 0.0025 by step 100 and stays flat (0.00244–0.00256) for the whole second epoch.
+- **Mild memorisation, no harmful overfitting.** In epoch 2 the training loss often drops below validation (as low as 0.0004 per logged batch; it's noisy because each point is a single batch of 16), so the model fits the training rows a little more tightly. But validation loss **never rises**: the best checkpoint (step 140, 0.00244) and the final step (176, 0.00244) are equal.
+- **Conclusion.** About 1 epoch would have been enough. The second epoch bought nothing on validation, and selecting by validation loss protected against overfitting.
+- **Low loss ≠ perfect accuracy.** A validation loss of 0.0024 still allows rare single-digit slips (the 3 math errors). One wrong digit in a short answer barely moves the average token loss, which is exactly why the test set is scored with exact match.
 
-**5. Did fine-tuning help? Scores and confidence.** ⏳ *(after the run)*
+**5. Did fine-tuning help? Scores and confidence.** Yes.
 
-**6. 10 wrong answers: data, model or training?** ⏳ *(after the run)*
+| | Base | Fine-tuned |
+| --- | --- | --- |
+| Strict exact match | **49.0%** [42.0, 56.0] | **98.5%** [96.5, 100.0] |
+| Difference | | **+49.5 points**, paired 95% CI [+42.5, +56.5] |
+
+The McNemar test gives p < 0.001: on the 101 items where the models disagree, the fine-tuned model is right on 100. I'm **very confident the overall improvement is real**. Per task:
+- **extraction (+100) and math (+72):** p < 0.001.
+- **tool_call (+14, p = 0.016) and intent (+12, p = 0.031):** significant individually, but not after a Bonferroni correction for 4 tasks. With 50 items each, treat them as likely but not proven.
+
+**What improved:** mostly following the output contract and the dataset's conventions (no fences, compact JSON, singular product names, an `Answer:` line, ISO codes), plus real gains in intent classification and currency codes. **Arithmetic did not improve** (47/50 by final number for both models). See [§ C](#results).
+
+**6. 10 wrong answers: data, model or training?** The fine-tuned model has only **3** wrong answers out of 200, and I explain all of them in [§ C](#errors-the-fine-tuned-model-made). All three are math arithmetic slips (a carry error off by 10 in the first operation, with the later steps consistent). The cause is **model** capacity (a 1.5B model doing multi-digit arithmetic in one short step), made worse by **data** design: the short-working format, only 11 ×1.15 examples, and an ignored "averages are always whole numbers" signal. None is a **training** failure.
+
+To still cover 10 answers, I analyse 7 base-model errors that fine-tuning fixed:
+
+| Cause | Items |
+| --- | --- |
+| model: label boundaries | 2 intent |
+| model: invented ISO codes | 2 currency |
+| model: comma read as thousands separator | 1 math |
+| data convention: singular product | 1 extraction |
+| evaluation setting: 256-token limit | 1 math |
 
 **7. Scale-up plan in brief.**
 - **Training:** fine-tune GLM-5.3-Flash with **BF16 LoRA on a frozen base**, on 2 nodes of 8×H100 (or 1 node of 8×H200), with expert parallelism. Adapters go on attention and the shared expert; the router and routed experts stay frozen to protect expert load balance. The training data mixes the cleaned task data with 10–30% general replay data to prevent forgetting.
@@ -261,7 +351,7 @@ I would not lengthen the context, because the data doesn't need it.
 | Data profiling | Wrote exploratory scripts (template clustering, label distributions, JSON validity, PII and leakage scans) | ⏳ |
 | Cleaning | Wrote `oracles.py` and `clean.py` | ⏳ e.g. read all 220 checker/label disagreements; decided the remove/fix/mask policy |
 | Training and inference | Wrote `train.py`, `predict.py` and the notebook | ⏳ ran it on Colab; checked the loss curve |
-| Evaluation | Wrote `evaluate.py` and `audit_test.py`; tested the scorer on synthetic predictions | ⏳ did the 30-item hand check and the 10-error analysis |
+| Evaluation | Wrote `evaluate.py` and `audit_test.py`; tested the scorer on synthetic predictions. After the run: read the 30 hand-check items and drafted the notes in `hand_check_sample.csv`, drafted the error analysis, and found the format-vs-content split (48/50 base extraction right by content), the 11 truncated base answers and the lenient-metric false negative (te-0189) | ⏳ e.g. checked the hand-check judgements and error explanations against the raw outputs |
 | Scale-up plan | Drafted the plan and worked through the memory and cost arithmetic | ⏳ |
 
 **Where AI changed the result most.** It turned the data into a set of templates with a **rule-based checker per task**. That changed the cleaning from "find broken formats" to "verify every answer". About 60 rows with *well-formed but wrong* content (swapped currencies, 12h/24h time errors, day/month swaps, wrong intent labels) would otherwise have stayed in the training data.
@@ -271,11 +361,18 @@ I would not lengthen the context, because the data doesn't need it.
 2. **Fuzzy-threshold leakage check.** The plan suggested a similarity threshold for near-duplicate leakage. Printing the most similar train/test pairs showed they were *different* problems (different numbers, different answers): a 0.8 threshold would have deleted 403 valid rows. It was replaced with content-level matching plus the entity-fingerprint paraphrase check (Q2).
 3. **"471 HTML rows".** An early scan reported HTML in 471 rows. Those were all `tool_call` prompts, where `<name>` in the prompt text was matched as an HTML tag. This was spotted from the count matching the number of tool_call rows exactly, and the check was corrected (0 real HTML rows).
 4. **Training configuration ran out of GPU memory on the T4.** The first configuration (per-device batch 8, eval batch 16) crashed with CUDA OOM at step 36 of 267, while allocating 896 MiB. That is the size of the fp32 logits for 8 sequences × ~190 tokens × the 151,936-token vocabulary. Evaluation also kept every batch's logits on the GPU, which left 2.8 GB fragmented, and steps slowed to ~10 s as the allocator thrashed. I found this from the Colab traceback. The fix: `prediction_loss_only=True`, per-device batch 4 × grad-accum 4 (same effective batch of 16, so the hyperparameters are unchanged), and `expandable_segments` in the CUDA allocator. The same log showed validation loss at 0.006 after 0.34 epochs, so I also cut the run from 3 epochs to 2.
-5. **Evaluator crash.** The first per-field accuracy for `tool_call` assumed every tool has the same argument names, and crashed on synthetic predictions. It was changed to "tool name correct" plus "all arguments correct".
+5. **Wrong precision on the T4.** The training script picks bf16 when `torch.cuda.is_bf16_supported()` is True, expecting a T4 to fall back to fp16. Recent PyTorch returns True on a T4 because it counts software emulation, so the run trained in emulated bf16. The results are correct, but it took ~42 min instead of an estimated ~15–20. I found it from `"precision": "bf16"` in `training_summary.json` on a GPU type that has no bf16. I documented it rather than retrain; the code comment explains the correct test (compute capability ≥ 8).
+6. **Evaluator crash.** The first per-field accuracy for `tool_call` assumed every tool has the same argument names, and crashed on synthetic predictions. It was changed to "tool name correct" plus "all arguments correct".
 
 ---
 
 ## Limitations and what is missing
-- ⏳ *(after the run: anything not finished in time)*
-- 50 test items per task means each item is worth 2 points; per-task differences under ~15 points are within noise (see the CIs).
+- **Single run, no sweep.** One training run with fixed hyperparameters (seed 42); there was no time to try r ∈ {8, 32}, a lower LR or 1 epoch, or to measure seed variance.
+- **Emulated bf16 on the T4** (see Part B): correct, but slower than necessary.
+- **Strict scoring rewards conventions.** It includes conventions the base model couldn't know zero-shot (singular product names, compact JSON). This is intended (the reference is the contract), but it inflates the gap; the lenient column and the hand check quantify by how much.
+- **Lenient math fallback** takes the last number in the text and can mis-read an answer (1 known false negative, te-0189). It's a diagnostic only.
+- **256-token generation limit** truncated 11 verbose base math answers. It doesn't change strict results (those answers lack the `Answer:` line anyway).
+- **Arithmetic is the remaining weakness** (3/50 math errors) and fine-tuning didn't fix it. A longer working format, more carry-heavy examples, a calculator tool or a 3B model are the next steps.
+- **Fewer than 10 fine-tuned errors exist** (3), so the error analysis adds 7 base-model errors, clearly labelled.
+- **50 test items per task** means each item is worth 2 points; per-task differences under ~15 points are within noise (see the CIs).
 - The checkers depend on the templates. A new template or product would need a new rule; at scale, rows the checkers can't parse go to manual review (the code already writes these to `reports/review_*.csv`; this time there were none).

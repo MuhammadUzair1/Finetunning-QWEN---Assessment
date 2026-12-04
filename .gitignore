@@ -4,7 +4,9 @@ test.jsonl
 Candidate Task Brief*.pdf
 *.docx
 data/
+docs/
 docs/task_data_README.md
+docs/PROJECT_GUIDE.md
 
 # Large / generated training artefacts
 outputs/*/checkpoints/
@@ -18,3 +20,6 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+outputs/*/adapter/
+run_artifacts.zip
+_run/

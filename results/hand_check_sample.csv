@@ -1,0 +1,269 @@
+id,task,message,reference,base_output,finetuned_output,auto_base,auto_finetuned,hand_base,hand_finetuned,note
+te-0165,intent,"Hi, do you have the USB-C cable in stock in Manila?",product_question,product_question,product_question,1,1,1,1,Both correct; automatic score agrees.
+te-0029,intent,"Hi, please send order #M58405 to my office in Singapore instead.",change_address,change_address,change_address,1,1,1,1,Both correct; automatic score agrees.
+te-0009,intent,Deliver the external SSD to Abu Dhabi instead of my home address please. Thanks.,change_address,change_address,change_address,1,1,1,1,Both correct; automatic score agrees.
+te-0070,intent,I placed an order for a external SSD by mistake. Can you cancel it? Thank you!,cancel_order,cancel_order,cancel_order,1,1,1,1,Both correct; automatic score agrees.
+te-0067,intent,"Hi, has my desk lamp shipped yet? Order number #B62922.",order_status,order_status,order_status,1,1,1,1,Both correct; automatic score agrees.
+te-0058,intent,"Hi, the discount code wasn't applied to #R62026, I paid full price.",billing_issue,refund_request,billing_issue,0,1,0,1,"Base said refund_request; the customer reports a billing problem (discount not applied), so billing_issue is right. Real base error."
+te-0030,intent,"Hi, can I speak to a human agent please? It is about my standing desk. Thank you!",speak_to_agent,speak_to_agent,speak_to_agent,1,1,1,1,Both correct; automatic score agrees.
+te-0022,intent,How heavy is the office chair? Thank you!,product_question,product_question,product_question,1,1,1,1,Both correct; automatic score agrees.
+te-0164,extraction,"Our team in Dubai needs 49 new mechanical keyboards. Delivery on April 11, 2027 works best.","{""product"":""mechanical keyboard"",""quantity"":49,""city"":""Dubai"",""delivery_date"":""2027-04-11""}","```json
+{
+  ""product"": ""mechanical keyboards"",
+  ""quantity"": 49,
+  ""city"": ""Dubai"",
+  ""delivery_date"": ""2027-04-11""
+}
+```","{""product"":""mechanical keyboard"",""quantity"":49,""city"":""Dubai"",""delivery_date"":""2027-04-11""}",0,1,0,1,Base: values right but plural product ('mechanical keyboards') and ``` fences. Fails 'JSON only' and the dataset's singular-product convention.
+te-0178,extraction,10 November 2027: deliver 42 laptop stands to the Riyadh warehouse.,"{""product"":""laptop stand"",""quantity"":42,""city"":""Riyadh"",""delivery_date"":""2027-11-10""}","```json
+{
+  ""product"": ""laptop stands"",
+  ""quantity"": 42,
+  ""city"": ""Riyadh"",
+  ""delivery_date"": ""2027-11-10""
+}
+```","{""product"":""laptop stand"",""quantity"":42,""city"":""Riyadh"",""delivery_date"":""2027-11-10""}",0,1,0,1,Base: content right except plural product; wrapped in ``` fences.
+te-0138,extraction,Please send 58 mechanical keyboards to our London office by 27 April 2027.,"{""product"":""mechanical keyboard"",""quantity"":58,""city"":""London"",""delivery_date"":""2027-04-27""}","```json
+{
+  ""product"": ""mechanical keyboards"",
+  ""quantity"": 58,
+  ""city"": ""London"",
+  ""delivery_date"": ""2027-04-27""
+}
+```","{""product"":""mechanical keyboard"",""quantity"":58,""city"":""London"",""delivery_date"":""2027-04-27""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0014,extraction,"We need three docking stations in Dhaka on 8 May 2026, please confirm.","{""product"":""docking station"",""quantity"":3,""city"":""Dhaka"",""delivery_date"":""2026-05-08""}","```json
+{
+  ""product"": ""docking stations"",
+  ""quantity"": 3,
+  ""city"": ""Dhaka"",
+  ""delivery_date"": ""2026-05-08""
+}
+```","{""product"":""docking station"",""quantity"":3,""city"":""Dhaka"",""delivery_date"":""2026-05-08""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0143,extraction,"Hi, I'd like to order 26 desk lamps delivered to Jeddah on 14 November 2027.","{""product"":""desk lamp"",""quantity"":26,""city"":""Jeddah"",""delivery_date"":""2027-11-14""}","```json
+{
+  ""product"": ""desk lamps"",
+  ""quantity"": 26,
+  ""city"": ""Jeddah"",
+  ""delivery_date"": ""2027-11-14""
+}
+```","{""product"":""desk lamp"",""quantity"":26,""city"":""Jeddah"",""delivery_date"":""2027-11-14""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0108,extraction,"We need four external SSDs in Karachi on June 6, 2027, please confirm.","{""product"":""external SSD"",""quantity"":4,""city"":""Karachi"",""delivery_date"":""2027-06-06""}","```json
+{
+  ""product"": ""external SSDs"",
+  ""quantity"": 4,
+  ""city"": ""Karachi"",
+  ""delivery_date"": ""2027-06-06""
+}
+```","{""product"":""external SSD"",""quantity"":4,""city"":""Karachi"",""delivery_date"":""2027-06-06""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0007,extraction,"Please send 6 monitor arms to our Jeddah office by September 4, 2027.","{""product"":""monitor arm"",""quantity"":6,""city"":""Jeddah"",""delivery_date"":""2027-09-04""}","```json
+{
+  ""product"": ""monitor arms"",
+  ""quantity"": 6,
+  ""city"": ""Jeddah"",
+  ""delivery_date"": ""2027-09-04""
+}
+```","{""product"":""monitor arm"",""quantity"":6,""city"":""Jeddah"",""delivery_date"":""2027-09-04""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0006,extraction,2026-08-03: deliver 44 docking stations to the Karachi warehouse.,"{""product"":""docking station"",""quantity"":44,""city"":""Karachi"",""delivery_date"":""2026-08-03""}","```json
+{
+  ""product"": ""docking stations"",
+  ""quantity"": 44,
+  ""city"": ""Karachi"",
+  ""delivery_date"": ""2026-08-03""
+}
+```","{""product"":""docking station"",""quantity"":44,""city"":""Karachi"",""delivery_date"":""2026-08-03""}",0,1,0,1,Base: content right except plural product; ``` fences.
+te-0036,tool_call,Set up time with Grace Smith on 2026-01-13 at 10:00 am.,"{""tool"":""book_meeting"",""arguments"":{""person"":""Grace Smith"",""date"":""2026-01-13"",""time"":""10:00""}}","{""tool"": ""book_meeting"", ""arguments"": {""person"": ""Grace Smith"", ""date"": ""2026-01-13"", ""time"": ""10:00""}}","{""tool"":""book_meeting"",""arguments"":{""person"":""Grace Smith"",""date"":""2026-01-13"",""time"":""10:00""}}",1,1,1,1,Both correct; automatic score agrees.
+te-0059,tool_call,Should I take an umbrella in Chittagong on 15 November 2027?,"{""tool"":""get_weather"",""arguments"":{""city"":""Chittagong"",""date"":""2027-11-15""}}","{""tool"": ""get_weather"", ""arguments"": {""city"": ""Chittagong"", ""date"": ""2027-11-15""}}","{""tool"":""get_weather"",""arguments"":{""city"":""Chittagong"",""date"":""2027-11-15""}}",1,1,1,1,Both correct; automatic score agrees.
+te-0064,tool_call,Book a meeting with John Ahmed on 7 March 2027 at 09:45.,"{""tool"":""book_meeting"",""arguments"":{""person"":""John Ahmed"",""date"":""2027-03-07"",""time"":""09:45""}}","```json
+{""tool"": ""book_meeting"", ""arguments"": {""person"": ""John Ahmed"", ""date"": ""2027-03-07"", ""time"": ""09:45""}}
+```","{""tool"":""book_meeting"",""arguments"":{""person"":""John Ahmed"",""date"":""2027-03-07"",""time"":""09:45""}}",0,1,0,1,Base: correct tool call but wrapped in ``` fences; prompt asks for one JSON object.
+te-0122,tool_call,Convert 325 BDT to GBP.,"{""tool"":""convert_currency"",""arguments"":{""amount"":325,""from"":""BDT"",""to"":""GBP""}}","```json
+{""tool"": ""convert_currency"", ""arguments"": {""amount"": 325, ""from"": ""BDT"", ""to"": ""GBP""}}
+```","{""tool"":""convert_currency"",""arguments"":{""amount"":325,""from"":""BDT"",""to"":""GBP""}}",0,1,0,1,Base: correct tool call but wrapped in ``` fences.
+te-0154,tool_call,Look up order #A94246 for me.,"{""tool"":""get_order_status"",""arguments"":{""order_id"":""A94246""}}","{""tool"": ""get_order_status"", ""arguments"": {""order_id"": ""A94246""}}","{""tool"":""get_order_status"",""arguments"":{""order_id"":""A94246""}}",1,1,1,1,Both correct; automatic score agrees.
+te-0015,tool_call,"Forecast for Lahore, 18 March 2027.","{""tool"":""get_weather"",""arguments"":{""city"":""Lahore"",""date"":""2027-03-18""}}","{""tool"": ""get_weather"", ""arguments"": {""city"": ""Lahore"", ""date"": ""2027-03-18""}}","{""tool"":""get_weather"",""arguments"":{""city"":""Lahore"",""date"":""2027-03-18""}}",1,1,1,1,Both correct; automatic score agrees.
+te-0135,tool_call,What's 63 US dollars in Pakistani rupees?,"{""tool"":""convert_currency"",""arguments"":{""amount"":63,""from"":""USD"",""to"":""PKR""}}","{""tool"": ""convert_currency"", ""arguments"": {""amount"": 63, ""from"": ""USD"", ""to"": ""PKR""}}","{""tool"":""convert_currency"",""arguments"":{""amount"":63,""from"":""USD"",""to"":""PKR""}}",1,1,1,1,Both correct; automatic score agrees.
+te-0045,math,A team dinner costs 146. They add a 20% tip and split the bill equally between 6 people. How much does each person pay?,"With tip: 146 x 1.20 = 175.20
+Each: 175.20 / 6 = 29.20
+Answer: 29.20","To solve this problem, we need to follow these steps:
+
+1. Calculate the total cost including the tip.
+2. Divide the total cost by the number of people to find out how much each person pays.
+
+Step 1: Calculate the total cost including the tip.
+The original cost of the dinner is $146. A 20% tip is added to this amount. To find the tip amount, we multiply the original cost by 20% (or 0.20):
+\[ \text{Tip} = 146 \times 0.20 = 29.20 \]
+
+Now, add the tip to the original cost to get the total cost:
+\[ \text{Total cost} = 146 + 29.20 = 175.20 \]
+
+Step 2: Divide the total cost by the number of people to find out how much each person pays.
+There are 6 people in the team, so we divide the total cost by 6:
+\[ \text{Cost per person} = \frac{175.20}{6} = 29.20 \]
+
+Therefore, each person pays $29.20.","With tip: 146 x 1.20 = 175.20
+Each: 175.20 / 6 = 29.20
+Answer: 29.20",0,1,0,1,"Base: correct value 29.20 in long LaTeX working, but no 'Answer:' line as instructed."
+te-0188,math,The price of a product went from 50 to 57.50. By what percentage did it increase?,"Change: 7.50
+Percentage: 7.50 / 50 x 100 = 15%
+Answer: 15","To determine the percentage increase in the price of the product, we can follow these steps:
+
+1. Identify the initial price and the final price.
+   - Initial price = 50
+   - Final price = 57.50
+
+2. Calculate the increase in price.
+   - Increase in price = Final price - Initial price
+   - Increase in price = 57.50 - 50 = 7.50
+
+3. Determine the percentage increase by dividing the increase in price by the initial price and then multiplying by 100.
+   - Percentage increase = (Increase in price / Initial price) × 100
+   - Percentage increase = (7.50 / 50) × 100
+   - Percentage increase = 0.15 × 100
+   - Percentage increase = 15%
+
+Therefore, the percentage increase in the price of the product is 15%.","Change: 7.50
+Percentage: 7.50 / 50 x 100 = 15%
+Answer: 15",0,1,0,1,Base: correct value (15%) but no 'Answer:' line.
+te-0179,math,"A support bot handled 184, 169 and 160 chats on three days. What is the average number of chats per day?","Sum: 184 + 169 + 160 = 513
+Average: 513 / 3 = 171
+Answer: 171","To find the average number of chats per day, we need to follow these steps:
+
+1. **Add the number of chats from all three days:**
+   \[
+   184 + 169 + 160
+   \]
+
+2. **Calculate the sum:**
+   \[
+   184 + 169 = 353
+   \]
+   \[
+   353 + 160 = 513
+   \]
+
+3. **Count the number of days:**
+   There are 3 days.
+
+4. **Divide the total number of chats by the number of days to find the average:**
+   \[
+   \frac{513}{3}
+   \]
+
+5. **Perform the division:**
+   \[
+   \frac{513}{3} = 171
+   \]
+
+Therefore, the average number of chats per day is \(\boxed{171}\).","Sum: 184 + 169 + 160 = 513
+Average: 513 / 3 = 171
+Answer: 171",0,1,0,1,Base: correct value (oxed{171}) but no 'Answer:' line.
+te-0185,math,A customer buys 6 USB-C cables at 153 each and uses a 10% discount code. What do they pay in total?,"Subtotal: 6 x 153 = 918
+Discount: 10% of 918 = 91.80
+Total: 918 - 91.80 = 826.20
+Answer: 826.20","To solve this problem, we need to follow these steps:
+
+1. Calculate the total cost before the discount.
+2. Apply the 10% discount.
+3. Calculate the final amount paid.
+
+Step 1: Calculate the total cost before the discount.
+The customer buys 6 USB-C cables at $153 each.
+Total cost before discount = 6 * $153 = $918
+
+Step 2: Apply the 10% discount.
+The discount is 10% of the total cost before discount.
+Discount amount = 10% of $918 = 0.10 * $918 = $91.80
+
+Step 3: Calculate the final amount paid.
+Final amount paid = Total cost before discount - Discount amount
+Final amount paid = $918 - $91.80 = $826.20
+
+Answer: The customer pays $826.20 in total.","Subtotal: 6 x 153 = 918
+Discount: 10% of 918 = 91.80
+Total: 918 - 91.80 = 826.20
+Answer: 826.20",0,1,0,1,Base: correct value but 'Answer: The customer pays $826.20' is not a number line; strict fails.
+te-0148,math,A customer buys 8 webcams at 124 each and uses a 15% discount code. What do they pay in total?,"Subtotal: 8 x 124 = 992
+Discount: 15% of 992 = 148.80
+Total: 992 - 148.80 = 843.20
+Answer: 843.20","To solve this problem, we need to follow these steps:
+
+1. Calculate the total cost before the discount.
+2. Apply the 15% discount to the total cost.
+3. Calculate the final amount the customer pays.
+
+Let's go through each step in detail:
+
+1. **Calculate the total cost before the discount:**
+   The customer buys 8 webcams at $124 each.
+   \[
+   \text{Total cost before discount} = 8 \times 124 = 992
+   \]
+
+2. **Apply the 15% discount:**
+   A 15% discount means the customer pays 85% of the total cost.
+   \[
+   \text{Discount amount} = 992 \times 0.15 = 148.8
+   \]
+   \[
+   \text{Total cost after discount} = 992 - 148.8 = 843.2
+   \]
+
+3. **Calculate the final amount the customer pays:**
+   The final amount the customer pays is $843.2.
+
+Answer: 843.2","Subtotal: 8 x 124 = 992
+Discount: 15% of 992 = 148.80
+Total: 992 - 148.80 = 843.20
+Answer: 843.20",1,1,1,1,"Base 'Answer: 843.2' vs 843.20: numerically equal, correctly scored right (0.01 tolerance)."
+te-0111,math,"A support bot handled 97, 59 and 165 chats on three days. What is the average number of chats per day?","Sum: 97 + 59 + 165 = 321
+Average: 321 / 3 = 107
+Answer: 107","To find the average number of chats per day, we need to follow these steps:
+
+1. Add the number of chats from all three days.
+2. Divide the total number of chats by the number of days.
+
+Let's start with the first step:
+
+The number of chats on the three days are 97, 59, and 165. Adding these together, we get:
+\[ 97 + 59 + 165 = 321 \]
+
+Now, we divide the total number of chats by the number of days, which is 3:
+\[ \frac{321}{3} = 107 \]
+
+So, the average number of chats per day is:
+\[ \boxed{107} \]","Sum: 97 + 59 + 165 = 321
+Average: 321 / 3 = 107
+Answer: 107",0,1,0,1,Base: correct value (oxed{107}) but no 'Answer:' line.
+te-0054,math,A customer buys 11 docking stations at 121 each and uses a 10% discount code. What do they pay in total?,"Subtotal: 11 x 121 = 1331
+Discount: 10% of 1331 = 133.10
+Total: 1331 - 133.10 = 1197.90
+Answer: 1197.90","To solve this problem, we need to follow these steps:
+
+1. Calculate the total cost before the discount.
+2. Apply the 10% discount to the total cost.
+3. Calculate the final amount paid after the discount.
+
+Let's go through each step in detail:
+
+1. **Calculate the total cost before the discount:**
+   The customer buys 11 docking stations at 121 each.
+   \[
+   \text{Total cost before discount} = 11 \times 121 = 1331
+   \]
+
+2. **Apply the 10% discount:**
+   A 10% discount means the customer pays 90% of the total cost.
+   \[
+   \text{Discount amount} = 1331 \times 0.10 = 133.1
+   \]
+   \[
+   \text{Total cost after discount} = 1331 - 133.1 = 1197.9
+   \]
+
+3. **Final amount paid:**
+   The customer pays the total cost after the discount.
+   \[
+   \text{Final amount paid} = 1197.","Subtotal: 11 x 121 = 1331
+Discount: 10% of 1331 = 133.10
+Total: 1331 - 133.10 = 1197.90
+Answer: 1197.90",0,1,0,1,Base: cut off at the 256-token limit mid-working ('= 1197.'); no answer line.

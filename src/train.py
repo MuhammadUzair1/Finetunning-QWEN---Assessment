@@ -126,7 +126,12 @@ def main():
 
     cuda = torch.cuda.is_available()
     bf16 = cuda and torch.cuda.is_bf16_supported()
-    fp16 = cuda and not bf16                       # T4 / P100: no bf16
+    fp16 = cuda and not bf16
+    # NOTE: recent PyTorch reports bf16 as supported on a T4 (sm_75) via software
+    # emulation, so the reported run trained in emulated bf16 (correct but slow:
+    # ~14 s/step). On a T4, `torch.cuda.get_device_capability()[0] >= 8` would be the
+    # right test to choose native fp16 instead. Left unchanged so this file
+    # reproduces the reported run exactly.
     dtype = torch.bfloat16 if bf16 else torch.float16 if fp16 else torch.float32
     if a.base_fp32:
         dtype = torch.float32
@@ -206,7 +211,8 @@ def main():
     history = trainer.state.log_history
     (out / "log_history.json").write_text(json.dumps(history, indent=2))
 
-    steps_per_epoch = math.ceil(len(train_ds) / (a.batch_size * a.grad_accum))
+    # same formula as the Trainer: optimizer steps = batches per epoch // accumulation
+    steps_per_epoch = max(math.ceil(len(train_ds) / a.batch_size) // a.grad_accum, 1)
     summary = {
         "base_model": a.model,
         "method": "LoRA (PEFT), loss on assistant tokens only",

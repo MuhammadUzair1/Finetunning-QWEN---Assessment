@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "outputs/qwen2.5-1.5b-lora/adapter",
+  "dtype": "torch.bfloat16",
+  "batch_size": 16,
+  "padding_side": "left",
+  "prompt": "test instruction as the only user message; default Qwen system prompt",
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 256
+  },
+  "timings": {
+    "base_seconds": 477.7,
+    "finetuned_seconds": 142.2
+  },
+  "gpu": "Tesla T4"
+}
