@@ -1,0 +1,563 @@
+id,action,reason
+tr-00006,removed,truncated: no final 'Answer: <number>' line (ends 'Items: 9 x 134 = 1206\nTo')
+tr-00007,removed,empty response
+tr-00011,removed,"truncated / invalid JSON: '"",""quantity"":39,""city"":""Abu Dh'"
+tr-00012,removed,non-English answer with no working and no 'Answer:' line
+tr-00021,removed,test leakage: same message as te-0156 apart from greeting/sign-off/contact details
+tr-00022,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-00023,masked,"personal data in message: email, phone"
+tr-00024,removed,test leakage: same as te-0137 up to case/punctuation/whitespace
+tr-00025,masked,personal data in message: phone
+tr-00037,removed,wrong arithmetic in working: 'Percentage: 50 / 500 x 100 = 20%'; answer 20 but correct is 10 (reasoning would need rewriting)
+tr-00039,removed,truncated: no final 'Answer: <number>' line (ends '6 x 60 = 960\nIn 11 hours:')
+tr-00044,fixed,time '04:30'->'16:30'
+tr-00047,removed,test leakage: same as te-0131 up to case/punctuation/whitespace
+tr-00049,removed,exact duplicate of tr-00002
+tr-00057,masked,"personal data in message: email, phone, name"
+tr-00059,fixed,wrong intent label 'speak_to_agent' -> 'billing_issue' (message wording)
+tr-00062,removed,exact duplicate of tr-00029
+tr-00063,removed,"truncated / invalid JSON: 't"":""external SSD"",""quantity"":4'"
+tr-00068,fixed,from/to currencies swapped
+tr-00077,masked,"personal data in message: email, phone"
+tr-00086,removed,test leakage: same message as te-0173 apart from greeting/sign-off/contact details
+tr-00091,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-00096,fixed,tool 'get_weather'->'get_order_status'
+tr-00098,removed,wrong arithmetic in working: 'Average: 435 / 3 = 155'; answer 155 but correct is 145 (reasoning would need rewriting)
+tr-00112,masked,"personal data in message: email, phone, name"
+tr-00113,removed,truncated: no final 'Answer: <number>' line (ends '5% of 254 = 12.70\nTotal: ')
+tr-00118,fixed,wrong intent label 'speak_to_agent' -> 'cancel_order' (message wording)
+tr-00126,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-00133,removed,test leakage: identical to te-0004
+tr-00140,removed,exact duplicate of tr-00127
+tr-00143,removed,test leakage: same message as te-0172 apart from greeting/sign-off/contact details
+tr-00147,removed,exact duplicate of tr-00081
+tr-00150,removed,test leakage: same as te-0185 up to case/punctuation/whitespace
+tr-00162,removed,wrong arithmetic in working: 'Total: 816 - 40.80 = 775.70'; answer 775.70 but correct is 775.20 (reasoning would need rewriting)
+tr-00163,removed,exact duplicate of tr-00139
+tr-00171,removed,empty response
+tr-00172,removed,test leakage: identical to te-0160
+tr-00177,fixed,tool 'get_weather'->'get_order_status'
+tr-00181,removed,"truncated / invalid JSON: 'rt_currency"",""arguments"":{""amo'"
+tr-00182,removed,duplicate up to case/whitespace/punctuation of tr-00070
+tr-00184,masked,"personal data in message: email, phone"
+tr-00190,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-00192,masked,"personal data in message: email, phone, name"
+tr-00194,masked,"personal data in message: email, name"
+tr-00199,removed,exact duplicate of tr-00003
+tr-00201,fixed,value does not match message: quantity 38->39
+tr-00203,removed,exact duplicate of tr-00123
+tr-00206,masked,personal data in message: phone
+tr-00207,removed,"truncated / invalid JSON: '"",""arguments"":{""person"":""Bilal'"
+tr-00210,masked,"personal data in message: email, phone"
+tr-00213,fixed,from/to currencies swapped
+tr-00218,fixed,non-English intent label 'cambiar_direccion' -> 'change_address'
+tr-00224,removed,test leakage: identical to te-0116
+tr-00229,removed,exact duplicate of tr-00111
+tr-00236,removed,exact duplicate of tr-00054
+tr-00240,fixed,wrong intent label 'cancel_order' -> 'product_question' (message wording)
+tr-00241,fixed,"non-English JSON keys ['produit', 'quantite', 'ville', 'date_livraison'] -> English keys"
+tr-00247,removed,wrong arithmetic in working: 'Percentage: 8 / 80 x 100 = 8%'; answer 8 but correct is 10 (reasoning would need rewriting)
+tr-00253,fixed,tool 'get_order_status'->'get_weather'
+tr-00258,removed,test leakage: identical to te-0052
+tr-00259,fixed,non-English intent label 'rueckerstattung' -> 'refund_request'
+tr-00260,removed,"truncated / invalid JSON: 't"":""monitor arm"",""quantity"":5,'"
+tr-00264,removed,non-English answer with no working and no 'Answer:' line
+tr-00265,removed,exact duplicate of tr-00016
+tr-00267,fixed,non-English intent label 'problema_facturacion' -> 'billing_issue'
+tr-00268,masked,personal data in message: phone
+tr-00275,fixed,wrong intent label 'change_address' -> 'order_status' (message wording)
+tr-00276,removed,wrong arithmetic in working: 'Average: 339 / 3 = 108'; answer 108 but correct is 113 (reasoning would need rewriting)
+tr-00278,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-00281,removed,"truncated / invalid JSON: ',""arguments"":{""city"":""Karachi""'"
+tr-00284,removed,"truncated / invalid JSON: ',""arguments"":{""amount"":1000,""f'"
+tr-00287,removed,truncated: no final 'Answer: <number>' line (ends 'ms: 6 x 99 = 594\nTotal: 5')
+tr-00290,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-00305,fixed,time '04:30'->'16:30'
+tr-00321,removed,duplicate up to case/whitespace/punctuation of tr-00301
+tr-00322,removed,empty response
+tr-00339,removed,empty response
+tr-00341,removed,empty response
+tr-00342,removed,test leakage: identical to te-0173
+tr-00350,removed,duplicate up to case/whitespace/punctuation of tr-00060
+tr-00351,removed,exact duplicate of tr-00027
+tr-00363,removed,test leakage: identical to te-0047
+tr-00369,masked,personal data in message: phone
+tr-00370,removed,wrong arithmetic in working: 'Average: 417 / 3 = 141'; answer 141 but correct is 139 (reasoning would need rewriting)
+tr-00374,removed,exact duplicate of tr-00092
+tr-00383,fixed,"non-English JSON keys ['produit', 'quantite', 'ville', 'date_livraison'] -> English keys"
+tr-00385,fixed,wrong intent label 'product_question' -> 'refund_request' (message wording)
+tr-00391,masked,"personal data in message: email, phone"
+tr-00396,fixed,from/to currencies swapped
+tr-00398,removed,exact duplicate of tr-00131
+tr-00403,removed,exact duplicate of tr-00131
+tr-00405,removed,empty response
+tr-00406,removed,duplicate up to case/whitespace/punctuation of tr-00186
+tr-00408,removed,near-duplicate of tr-00326 (differs only in greeting/sign-off/contact details)
+tr-00410,removed,"truncated / invalid JSON: '"":52,""city"":""Karachi"",""deliver'"
+tr-00411,removed,test leakage: same as te-0114 up to case/punctuation/whitespace
+tr-00415,removed,"truncated / invalid JSON: '"":""office chair"",""quantity"":13'"
+tr-00416,removed,empty response
+tr-00420,masked,"personal data in message: email, phone, name"
+tr-00424,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-00426,removed,non-English answer with no working and no 'Answer:' line
+tr-00430,fixed,value does not match message: quantity 19->18
+tr-00434,fixed,wrong intent label 'cancel_order' -> 'refund_request' (message wording)
+tr-00435,removed,exact duplicate of tr-00326
+tr-00441,fixed,value does not match message: delivery_date '2027-08-27'->'2027-08-28'
+tr-00449,removed,non-English answer with no working and no 'Answer:' line
+tr-00450,removed,empty response
+tr-00454,removed,truncated: no final 'Answer: <number>' line (ends 'our: 7 x 60 = 420\nIn 11 h')
+tr-00455,fixed,wrong intent label 'product_question' -> 'technical_issue' (message wording)
+tr-00462,removed,"truncated / invalid JSON: 'ntity"":20,""city"":""Riyadh"",""del'"
+tr-00464,removed,duplicate up to case/whitespace/punctuation of tr-00343
+tr-00467,removed,non-English answer with no working and no 'Answer:' line
+tr-00472,masked,"personal data in message: email, phone, name"
+tr-00488,removed,near-duplicate of tr-00055 (differs only in greeting/sign-off/contact details)
+tr-00492,masked,personal data in message: phone
+tr-00500,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-00504,removed,exact duplicate of tr-00056
+tr-00508,removed,"truncated / invalid JSON: 'book_meeting"",""arguments"":{""pe'"
+tr-00514,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-00519,removed,exact duplicate of tr-00516
+tr-00524,removed,wrong arithmetic in working: 'Each: 135.52 / 8 = 17.44'; answer 17.44 but correct is 16.94 (reasoning would need rewriting)
+tr-00525,removed,truncated: no final 'Answer: <number>' line (ends ' 164 = 363\nAverage: 363 /')
+tr-00528,masked,"personal data in message: email, phone"
+tr-00529,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-00533,fixed,value does not match message: delivery_date '2027-02-09'->'2027-09-02'
+tr-00538,removed,exact duplicate of tr-00376
+tr-00546,removed,exact duplicate of tr-00235
+tr-00549,fixed,value does not match message: quantity 3->4
+tr-00551,masked,personal data in message: phone
+tr-00561,fixed,value does not match message: quantity 20->19
+tr-00565,removed,wrong arithmetic in working: 'Percentage: 3 / 20 x 100 = 25%'; answer 25 but correct is 15 (reasoning would need rewriting)
+tr-00569,fixed,value does not match message: delivery_date '2026-05-02'->'2026-02-05'
+tr-00578,removed,non-English answer with no working and no 'Answer:' line
+tr-00585,removed,exact duplicate of tr-00242
+tr-00588,removed,near-duplicate of tr-00553 (differs only in greeting/sign-off/contact details)
+tr-00590,fixed,value does not match message: quantity 15->14
+tr-00591,fixed,non-English intent label 'hablar_con_agente' -> 'speak_to_agent'
+tr-00594,removed,exact duplicate of tr-00285
+tr-00597,fixed,value does not match message: quantity 18->8
+tr-00603,masked,"personal data in message: email, phone, name"
+tr-00608,removed,near-duplicate of tr-00359 (differs only in greeting/sign-off/contact details)
+tr-00613,removed,near-duplicate of tr-00492 (differs only in greeting/sign-off/contact details)
+tr-00617,removed,test leakage: same message as te-0102 apart from greeting/sign-off/contact details
+tr-00622,removed,duplicate up to case/whitespace/punctuation of tr-00386
+tr-00624,removed,"truncated / invalid JSON: '{""tool"":""get_weather"",""argu'"
+tr-00630,fixed,tool 'get_order_status'->'get_weather'
+tr-00633,removed,exact duplicate of tr-00388
+tr-00639,removed,non-English answer with no working and no 'Answer:' line
+tr-00643,fixed,from/to currencies swapped
+tr-00652,removed,"truncated / invalid JSON: 'nvert_currency"",""arguments"":{""'"
+tr-00656,removed,test leakage: same message as te-0102 apart from greeting/sign-off/contact details
+tr-00661,fixed,value does not match message: quantity 2->3
+tr-00665,removed,empty response
+tr-00670,removed,test leakage: identical to te-0179
+tr-00671,fixed,value does not match message: quantity 24->25
+tr-00676,removed,near-duplicate of tr-00179 (differs only in greeting/sign-off/contact details)
+tr-00679,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-00680,removed,exact duplicate of tr-00235
+tr-00681,masked,personal data in message: phone
+tr-00682,removed,test leakage: same message as te-0136 apart from greeting/sign-off/contact details
+tr-00688,removed,duplicate up to case/whitespace/punctuation of tr-00515
+tr-00693,removed,exact duplicate of tr-00254
+tr-00694,removed,exact duplicate of tr-00609
+tr-00696,removed,duplicate up to case/whitespace/punctuation of tr-00469
+tr-00703,removed,exact duplicate of tr-00111
+tr-00708,removed,truncated: no final 'Answer: <number>' line (ends '\nDiscount: 15% of 612 = 9')
+tr-00709,removed,duplicate up to case/whitespace/punctuation of tr-00659
+tr-00711,removed,test leakage: same message as te-0168 apart from greeting/sign-off/contact details
+tr-00712,removed,near-duplicate of tr-00008 (differs only in greeting/sign-off/contact details)
+tr-00714,removed,exact duplicate of tr-00272
+tr-00715,removed,exact duplicate of tr-00226
+tr-00717,removed,near-duplicate of tr-00052 (differs only in greeting/sign-off/contact details)
+tr-00720,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-00721,removed,test leakage: same message as te-0192 apart from greeting/sign-off/contact details
+tr-00725,removed,near-duplicate of tr-00621 (differs only in greeting/sign-off/contact details)
+tr-00728,removed,exact duplicate of tr-00684
+tr-00732,fixed,"non-English JSON keys ['produit', 'quantite', 'ville', 'date_livraison'] -> English keys"
+tr-00734,removed,truncated: no final 'Answer: <number>' line (ends '\nPercentage: 10 / 25 x 10')
+tr-00740,fixed,from/to currencies swapped
+tr-00741,removed,"truncated / invalid JSON: 'ffice chair"",""quantity"":52,""ci'"
+tr-00742,removed,duplicate up to case/whitespace/punctuation of tr-00448
+tr-00743,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-00751,removed,truncated: no final 'Answer: <number>' line (ends 'Change: 10\nPercentage:')
+tr-00752,removed,wrong arithmetic in working: 'In 2 hours: 180 x 2 = 361'; answer 361 but correct is 360 (reasoning would need rewriting)
+tr-00754,removed,near-duplicate of tr-00412 (differs only in greeting/sign-off/contact details)
+tr-00763,fixed,wrong intent label 'order_status' -> 'product_question' (message wording)
+tr-00765,removed,near-duplicate of tr-00234 (differs only in greeting/sign-off/contact details)
+tr-00771,fixed,non-English intent label 'probleme_facturation' -> 'billing_issue'
+tr-00776,removed,exact duplicate of tr-00306
+tr-00777,removed,duplicate up to case/whitespace/punctuation of tr-00647
+tr-00786,masked,personal data in message: phone
+tr-00789,removed,test leakage: same message as te-0197 apart from greeting/sign-off/contact details
+tr-00791,removed,near-duplicate of tr-00270 (differs only in greeting/sign-off/contact details)
+tr-00794,removed,test leakage: same as te-0175 up to case/punctuation/whitespace
+tr-00808,fixed,tool 'get_weather'->'get_order_status'
+tr-00813,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-00815,removed,duplicate up to case/whitespace/punctuation of tr-00748
+tr-00817,removed,duplicate up to case/whitespace/punctuation of tr-00234
+tr-00820,removed,duplicate up to case/whitespace/punctuation of tr-00034
+tr-00821,fixed,from/to currencies swapped
+tr-00824,removed,near-duplicate of tr-00008 (differs only in greeting/sign-off/contact details)
+tr-00828,fixed,tool 'get_order_status'->'get_weather'
+tr-00830,removed,near-duplicate of tr-00326 (differs only in greeting/sign-off/contact details)
+tr-00837,removed,near-duplicate of tr-00614 (differs only in greeting/sign-off/contact details)
+tr-00839,removed,near-duplicate of tr-00756 (differs only in greeting/sign-off/contact details)
+tr-00841,removed,duplicate up to case/whitespace/punctuation of tr-00125
+tr-00842,removed,"truncated / invalid JSON: '"":{""person"":""Noah Khan"",""date""'"
+tr-00843,removed,exact duplicate of tr-00373
+tr-00848,removed,exact duplicate of tr-00055
+tr-00852,removed,exact duplicate of tr-00495
+tr-00854,removed,non-English answer with no working and no 'Answer:' line
+tr-00858,fixed,value does not match message: delivery_date '2026-09-12'->'2026-12-09'
+tr-00863,removed,near-duplicate of tr-00619 (differs only in greeting/sign-off/contact details)
+tr-00870,masked,personal data in message: phone
+tr-00871,masked,"personal data in message: email, name"
+tr-00876,masked,"personal data in message: email, phone, name"
+tr-00881,fixed,"non-English JSON keys ['produit', 'quantite', 'ville', 'date_livraison'] -> English keys"
+tr-00889,removed,exact duplicate of tr-00348
+tr-00891,fixed,non-English intent label 'changer_adresse' -> 'change_address'
+tr-00897,fixed,wrong intent label 'technical_issue' -> 'product_question' (message wording)
+tr-00899,removed,test leakage: same message as te-0051 apart from greeting/sign-off/contact details
+tr-00916,fixed,non-English intent label 'problema_facturacion' -> 'billing_issue'
+tr-00919,masked,"personal data in message: email, phone"
+tr-00920,removed,non-English answer with no working and no 'Answer:' line
+tr-00922,masked,"personal data in message: email, phone"
+tr-00926,removed,exact duplicate of tr-00269
+tr-00927,removed,test leakage: same message as te-0051 apart from greeting/sign-off/contact details
+tr-00934,removed,"truncated / invalid JSON: 'ity"":42,""city"":""Dubai"",""delive'"
+tr-00941,removed,non-English answer with no working and no 'Answer:' line
+tr-00942,removed,duplicate up to case/whitespace/punctuation of tr-00699
+tr-00943,removed,duplicate up to case/whitespace/punctuation of tr-00567
+tr-00945,fixed,wrong intent label 'refund_request' -> 'cancel_order' (message wording)
+tr-00946,removed,near-duplicate of tr-00050 (differs only in greeting/sign-off/contact details)
+tr-00948,removed,test leakage: same message as te-0014 apart from greeting/sign-off/contact details
+tr-00949,masked,"personal data in message: email, phone, name"
+tr-00951,removed,"truncated / invalid JSON: 'ct"":""webcam"",""quantity"":47,""ci'"
+tr-00952,fixed,wrong intent label 'technical_issue' -> 'speak_to_agent' (message wording)
+tr-00953,removed,near-duplicate of tr-00249 (differs only in greeting/sign-off/contact details)
+tr-00957,masked,"personal data in message: email, name"
+tr-00959,masked,"personal data in message: email, name"
+tr-00962,removed,test leakage: identical to te-0181
+tr-00967,removed,duplicate up to case/whitespace/punctuation of tr-00480
+tr-00971,removed,wrong arithmetic in working: 'Total: 1080 - 270 = 805'; answer 805 but correct is 810 (reasoning would need rewriting)
+tr-00975,removed,near-duplicate of tr-00911 (differs only in greeting/sign-off/contact details)
+tr-00976,removed,exact duplicate of tr-00110
+tr-00980,removed,exact duplicate of tr-00310
+tr-00988,removed,"refusal instead of an answer: ""As an AI language model, I can't help with that request."""
+tr-00989,removed,near-duplicate of tr-00849 (differs only in greeting/sign-off/contact details)
+tr-00990,removed,duplicate up to case/whitespace/punctuation of tr-00911
+tr-00992,removed,exact duplicate of tr-00002
+tr-01004,removed,near-duplicate of tr-00161 (differs only in greeting/sign-off/contact details)
+tr-01010,removed,duplicate up to case/whitespace/punctuation of tr-00764
+tr-01013,fixed,non-English intent label 'bestellstatus' -> 'order_status'
+tr-01014,fixed,wrong intent label 'change_address' -> 'technical_issue' (message wording)
+tr-01026,removed,near-duplicate of tr-00563 (differs only in greeting/sign-off/contact details)
+tr-01029,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-01030,removed,exact duplicate of tr-00092
+tr-01033,removed,duplicate up to case/whitespace/punctuation of tr-00999
+tr-01036,removed,truncated: no final 'Answer: <number>' line (ends 'h tip: 160 x 1.10 = 176\nE')
+tr-01037,fixed,wrong intent label 'product_question' -> 'change_address' (message wording)
+tr-01047,removed,duplicate up to case/whitespace/punctuation of tr-00378
+tr-01048,removed,exact duplicate of tr-00925
+tr-01049,removed,non-English answer with no working and no 'Answer:' line
+tr-01050,removed,exact duplicate of tr-00735
+tr-01055,removed,truncated: no final 'Answer: <number>' line (ends ' 1260\nIn 9 hours: 1260 x ')
+tr-01061,removed,exact duplicate of tr-00148
+tr-01065,removed,duplicate up to case/whitespace/punctuation of tr-00090
+tr-01067,removed,near-duplicate of tr-00003 (differs only in greeting/sign-off/contact details)
+tr-01068,masked,"personal data in message: email, name"
+tr-01069,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-01070,removed,duplicate up to case/whitespace/punctuation of tr-00766
+tr-01074,removed,near-duplicate of tr-00267 (differs only in greeting/sign-off/contact details)
+tr-01080,fixed,non-English intent label 'cambiar_direccion' -> 'change_address'
+tr-01093,removed,test leakage: identical to te-0168
+tr-01095,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-01096,removed,exact duplicate of tr-00048
+tr-01097,removed,"truncated / invalid JSON: 't"":""desk lamp"",""quantity"":39,""'"
+tr-01101,removed,exact duplicate of tr-00965
+tr-01108,removed,duplicate up to case/whitespace/punctuation of tr-00787
+tr-01112,removed,duplicate up to case/whitespace/punctuation of tr-00202
+tr-01117,removed,near-duplicate of tr-00571 (differs only in greeting/sign-off/contact details)
+tr-01122,masked,personal data in message: phone
+tr-01125,removed,test leakage: same message as te-0192 apart from greeting/sign-off/contact details
+tr-01127,removed,"truncated / invalid JSON: 'y"",""arguments"":{""amount"":8000,'"
+tr-01129,masked,"personal data in message: email, name"
+tr-01130,removed,"truncated / invalid JSON: 'chanical keyboard"",""quantity"":'"
+tr-01133,removed,exact duplicate of tr-00997
+tr-01143,removed,duplicate up to case/whitespace/punctuation of tr-00668
+tr-01146,removed,exact duplicate of tr-00127
+tr-01150,removed,duplicate up to case/whitespace/punctuation of tr-00554
+tr-01153,removed,exact duplicate of tr-00003
+tr-01156,removed,truncated: no final 'Answer: <number>' line (ends 'Sum: 42 + 161 + 169 =')
+tr-01159,removed,duplicate up to case/whitespace/punctuation of tr-00673
+tr-01161,removed,duplicate up to case/whitespace/punctuation of tr-00819
+tr-01163,removed,"refusal instead of an answer: ""I'm sorry, but I cannot assist with that."""
+tr-01164,removed,exact duplicate of tr-00381
+tr-01165,removed,"truncated / invalid JSON: 'et_weather"",""arguments"":{""city'"
+tr-01172,removed,test leakage: same as te-0149 up to case/punctuation/whitespace
+tr-01173,fixed,value does not match message: quantity 2->3
+tr-01180,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-01182,removed,exact duplicate of tr-01155
+tr-01184,removed,test leakage: same message as te-0051 apart from greeting/sign-off/contact details
+tr-01188,removed,wrong arithmetic in working: 'Total: 323 + 8 = 333'; answer 333 but correct is 331 (reasoning would need rewriting)
+tr-01189,fixed,tool 'get_order_status'->'get_weather'
+tr-01197,removed,near-duplicate of tr-00689 (differs only in greeting/sign-off/contact details)
+tr-01199,removed,duplicate up to case/whitespace/punctuation of tr-00157
+tr-01202,removed,"truncated / invalid JSON: 'eather"",""arguments"":{""city"":""D'"
+tr-01207,fixed,value does not match message: delivery_date '2027-07-20'->'2027-07-19'
+tr-01212,removed,exact duplicate of tr-00495
+tr-01213,fixed,from/to currencies swapped
+tr-01217,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-01220,removed,test leakage: identical to te-0192
+tr-01223,removed,"truncated / invalid JSON: 'er"",""arguments"":{""city"":""Doha""'"
+tr-01224,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01236,removed,duplicate up to case/whitespace/punctuation of tr-00913
+tr-01237,removed,exact duplicate of tr-01151
+tr-01240,removed,exact duplicate of tr-00073
+tr-01243,removed,exact duplicate of tr-00200
+tr-01244,masked,"personal data in message: email, name"
+tr-01246,removed,near-duplicate of tr-00008 (differs only in greeting/sign-off/contact details)
+tr-01249,removed,duplicate up to case/whitespace/punctuation of tr-00678
+tr-01255,removed,wrong arithmetic in working: 'Total: 1610 - 322 = 1298'; answer 1298 but correct is 1288 (reasoning would need rewriting)
+tr-01259,removed,"refusal instead of an answer: ""I'm sorry, but I cannot assist with that."""
+tr-01262,removed,near-duplicate of tr-00805 (differs only in greeting/sign-off/contact details)
+tr-01265,masked,"personal data in message: email, phone, name"
+tr-01269,masked,"personal data in message: email, phone"
+tr-01271,removed,test leakage: identical to te-0010
+tr-01275,removed,wrong arithmetic in working: 'Each: 67.10 / 5 = 15.92'; answer 15.92 but correct is 13.42 (reasoning would need rewriting)
+tr-01277,removed,near-duplicate of tr-01001 (differs only in greeting/sign-off/contact details)
+tr-01281,removed,exact duplicate of tr-00793
+tr-01282,removed,exact duplicate of tr-00148
+tr-01283,fixed,value does not match message: delivery_date '2026-02-06'->'2026-06-02'
+tr-01286,removed,near-duplicate of tr-00030 (differs only in greeting/sign-off/contact details)
+tr-01289,masked,"personal data in message: email, phone"
+tr-01290,masked,"personal data in message: email, phone, name"
+tr-01293,removed,empty response
+tr-01299,removed,test leakage: identical to te-0172
+tr-01300,removed,"truncated / invalid JSON: 'ng"",""arguments"":{""person"":""Ham'"
+tr-01305,removed,exact duplicate of tr-00055
+tr-01312,removed,empty response
+tr-01315,fixed,wrong intent label 'technical_issue' -> 'cancel_order' (message wording)
+tr-01318,removed,near-duplicate of tr-00865 (differs only in greeting/sign-off/contact details)
+tr-01319,removed,near-duplicate of tr-00270 (differs only in greeting/sign-off/contact details)
+tr-01322,removed,"refusal instead of an answer: ""I'm sorry, but I cannot assist with that."""
+tr-01326,removed,empty response
+tr-01328,removed,truncated: no final 'Answer: <number>' line (ends '2 = 440.16\nEach: 440.16 /')
+tr-01330,removed,"truncated / invalid JSON: ',""quantity"":5,""city"":""Dubai"",""'"
+tr-01334,removed,wrong arithmetic in working: 'Total: 1808 - 180.80 = 1624.70'; answer 1624.70 but correct is 1627.20 (reasoning would need rewriting)
+tr-01335,removed,exact duplicate of tr-01210
+tr-01340,removed,near-duplicate of tr-00008 (differs only in greeting/sign-off/contact details)
+tr-01341,removed,near-duplicate of tr-01141 (differs only in greeting/sign-off/contact details)
+tr-01342,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-01346,removed,exact duplicate of tr-00089
+tr-01347,removed,"truncated / invalid JSON: 'nvert_currency"",""arguments"":{""'"
+tr-01348,removed,duplicate up to case/whitespace/punctuation of tr-01181
+tr-01350,removed,exact duplicate of tr-00251
+tr-01351,removed,wrong arithmetic in working: 'Percentage: 1.25 / 25 x 100 = 4%'; answer 4 but correct is 5 (reasoning would need rewriting)
+tr-01352,removed,"truncated / invalid JSON: 'm"",""quantity"":13,""city"":""Dubai'"
+tr-01356,removed,exact duplicate of tr-01031
+tr-01357,removed,near-duplicate of tr-00355 (differs only in greeting/sign-off/contact details)
+tr-01358,removed,"truncated / invalid JSON: '{""product"":""webcam"",""quantit'"
+tr-01360,removed,duplicate up to case/whitespace/punctuation of tr-00589
+tr-01368,removed,"truncated / invalid JSON: 'uct"":""monitor arm"",""quantity"":'"
+tr-01373,removed,exact duplicate of tr-01142
+tr-01376,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01380,removed,near-duplicate of tr-00329 (differs only in greeting/sign-off/contact details)
+tr-01382,removed,"truncated / invalid JSON: 'ct"":""desk lamp"",""quantity"":8,""'"
+tr-01383,removed,near-duplicate of tr-00498 (differs only in greeting/sign-off/contact details)
+tr-01384,removed,duplicate up to case/whitespace/punctuation of tr-00183
+tr-01388,removed,near-duplicate of tr-00563 (differs only in greeting/sign-off/contact details)
+tr-01390,fixed,wrong intent label 'speak_to_agent' -> 'order_status' (message wording)
+tr-01395,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01396,removed,"truncated / invalid JSON: 'ol"":""get_order_status"",""argume'"
+tr-01398,removed,duplicate up to case/whitespace/punctuation of tr-00418
+tr-01401,removed,exact duplicate of tr-00664
+tr-01408,removed,near-duplicate of tr-00261 (differs only in greeting/sign-off/contact details)
+tr-01409,removed,"refusal instead of an answer: ""I'm sorry, but I cannot assist with that."""
+tr-01410,removed,exact duplicate of tr-00664
+tr-01411,removed,wrong arithmetic in working: 'Total: 1824 + 15 = 1838'; answer 1838 but correct is 1839 (reasoning would need rewriting)
+tr-01416,masked,"personal data in message: email, phone, name"
+tr-01419,removed,truncated: no final 'Answer: <number>' line (ends 'Change: 250\nPercenta')
+tr-01421,removed,exact duplicate of tr-00085
+tr-01423,fixed,value does not match message: delivery_date '2027-02-06'->'2027-06-02'
+tr-01425,masked,"personal data in message: email, phone, name"
+tr-01429,masked,personal data in message: phone
+tr-01436,fixed,time '03:45'->'15:45'
+tr-01440,removed,near-duplicate of tr-00421 (differs only in greeting/sign-off/contact details)
+tr-01442,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01448,removed,near-duplicate of tr-01141 (differs only in greeting/sign-off/contact details)
+tr-01449,removed,truncated: no final 'Answer: <number>' line (ends 'ount: 5% of 555 = 27.75\nT')
+tr-01451,removed,near-duplicate of tr-00234 (differs only in greeting/sign-off/contact details)
+tr-01452,removed,"truncated / invalid JSON: 'et"",""quantity"":23,""city"":""Kara'"
+tr-01457,removed,exact duplicate of tr-00880
+tr-01459,removed,truncated: no final 'Answer: <number>' line (ends '20 + 147 = 405\nAverage: 4')
+tr-01468,removed,near-duplicate of tr-00536 (differs only in greeting/sign-off/contact details)
+tr-01469,removed,near-duplicate of tr-00334 (differs only in greeting/sign-off/contact details)
+tr-01471,removed,exact duplicate of tr-00089
+tr-01472,removed,near-duplicate of tr-00584 (differs only in greeting/sign-off/contact details)
+tr-01480,removed,near-duplicate of tr-01359 (differs only in greeting/sign-off/contact details)
+tr-01485,removed,near-duplicate of tr-01221 (differs only in greeting/sign-off/contact details)
+tr-01486,removed,truncated: no final 'Answer: <number>' line (ends ' = 612\nTotal: 612 + 12 = ')
+tr-01487,removed,"truncated / invalid JSON: '{""tool"":""get_order_status'"
+tr-01493,removed,exact duplicate of tr-00326
+tr-01499,removed,duplicate up to case/whitespace/punctuation of tr-01298
+tr-01509,removed,duplicate up to case/whitespace/punctuation of tr-00545
+tr-01510,removed,duplicate up to case/whitespace/punctuation of tr-00909
+tr-01513,removed,near-duplicate of tr-01276 (differs only in greeting/sign-off/contact details)
+tr-01514,removed,duplicate up to case/whitespace/punctuation of tr-01170
+tr-01516,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-01517,removed,non-English answer with no working and no 'Answer:' line
+tr-01523,removed,near-duplicate of tr-00326 (differs only in greeting/sign-off/contact details)
+tr-01527,removed,test leakage: same message as te-0124 apart from greeting/sign-off/contact details
+tr-01530,removed,test leakage: same message as te-0173 apart from greeting/sign-off/contact details
+tr-01534,removed,test leakage: same message as te-0022 apart from greeting/sign-off/contact details
+tr-01537,fixed,wrong intent label 'change_address' -> 'billing_issue' (message wording)
+tr-01542,removed,exact duplicate of tr-01064
+tr-01546,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01547,removed,wrong arithmetic in working: 'Total: 159 - 23.85 = 134.65'; answer 134.65 but correct is 135.15 (reasoning would need rewriting)
+tr-01550,removed,empty response
+tr-01551,removed,duplicate up to case/whitespace/punctuation of tr-01268
+tr-01558,removed,empty response
+tr-01566,masked,"personal data in message: email, phone, name"
+tr-01568,fixed,wrong intent label 'billing_issue' -> 'technical_issue' (message wording)
+tr-01570,removed,near-duplicate of tr-00355 (differs only in greeting/sign-off/contact details)
+tr-01575,removed,exact duplicate of tr-00609
+tr-01580,removed,near-duplicate of tr-00658 (differs only in greeting/sign-off/contact details)
+tr-01582,removed,exact duplicate of tr-00216
+tr-01583,removed,exact duplicate of tr-00129
+tr-01585,removed,duplicate up to case/whitespace/punctuation of tr-01310
+tr-01587,masked,"personal data in message: email, phone, name"
+tr-01594,removed,duplicate up to case/whitespace/punctuation of tr-01541
+tr-01597,removed,near-duplicate of tr-00587 (differs only in greeting/sign-off/contact details)
+tr-01601,fixed,non-English intent label 'cancelar_pedido' -> 'cancel_order'
+tr-01602,removed,duplicate up to case/whitespace/punctuation of tr-00556
+tr-01611,removed,exact duplicate of tr-00367
+tr-01624,removed,exact duplicate of tr-01056
+tr-01626,removed,exact duplicate of tr-01435
+tr-01630,removed,near-duplicate of tr-00362 (differs only in greeting/sign-off/contact details)
+tr-01634,removed,near-duplicate of tr-00523 (differs only in greeting/sign-off/contact details)
+tr-01640,removed,exact duplicate of tr-00100
+tr-01643,removed,exact duplicate of tr-00803
+tr-01645,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01646,removed,truncated: no final 'Answer: <number>' line (ends 'x 143 = 1001\nTotal: 1001 ')
+tr-01649,masked,"personal data in message: email, phone, name"
+tr-01655,removed,duplicate up to case/whitespace/punctuation of tr-01073
+tr-01656,removed,exact duplicate of tr-00200
+tr-01660,removed,empty response
+tr-01661,masked,"personal data in message: email, name"
+tr-01662,removed,near-duplicate of tr-00216 (differs only in greeting/sign-off/contact details)
+tr-01663,removed,near-duplicate of tr-00763 (differs only in greeting/sign-off/contact details)
+tr-01664,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-01668,fixed,time '02:00'->'14:00'
+tr-01669,removed,exact duplicate of tr-01064
+tr-01671,removed,exact duplicate of tr-00216
+tr-01677,masked,"personal data in message: email, phone, name"
+tr-01680,removed,duplicate up to case/whitespace/punctuation of tr-00431
+tr-01682,removed,non-English answer with no working and no 'Answer:' line
+tr-01687,removed,near-duplicate of tr-01191 (differs only in greeting/sign-off/contact details)
+tr-01688,removed,exact duplicate of tr-01581
+tr-01692,fixed,value does not match message: delivery_date '2027-03-21'->'2027-03-20'
+tr-01693,removed,"truncated / invalid JSON: '{""tool"":""get_weather"",""argumen'"
+tr-01695,removed,exact duplicate of tr-00306
+tr-01697,fixed,non-English intent label 'adresse_aendern' -> 'change_address'
+tr-01699,removed,near-duplicate of tr-01572 (differs only in greeting/sign-off/contact details)
+tr-01703,removed,exact duplicate of tr-01323
+tr-01706,removed,wrong arithmetic in working: 'Total: 2740 + 15 = 2760'; answer 2760 but correct is 2755 (reasoning would need rewriting)
+tr-01713,removed,test leakage: same message as te-0106 apart from greeting/sign-off/contact details
+tr-01714,removed,exact duplicate of tr-00016
+tr-01716,removed,duplicate up to case/whitespace/punctuation of tr-01016
+tr-01720,removed,duplicate up to case/whitespace/punctuation of tr-00458
+tr-01728,masked,"personal data in message: email, name"
+tr-01729,removed,truncated: no final 'Answer: <number>' line (ends ' tip: 206 x 1.10 = 226.60')
+tr-01731,removed,duplicate up to case/whitespace/punctuation of tr-00747
+tr-01733,removed,near-duplicate of tr-01132 (differs only in greeting/sign-off/contact details)
+tr-01734,fixed,"non-English JSON keys ['producto', 'cantidad', 'ciudad', 'fecha_entrega'] -> English keys"
+tr-01736,removed,exact duplicate of tr-00054
+tr-01737,removed,truncated: no final 'Answer: <number>' line (ends '00\nIn 2 hours: 1200 x 2 =')
+tr-01740,removed,exact duplicate of tr-01540
+tr-01744,removed,exact duplicate of tr-00433
+tr-01748,removed,duplicate up to case/whitespace/punctuation of tr-00610
+tr-01749,fixed,tool 'get_order_status'->'get_weather'
+tr-01750,removed,duplicate up to case/whitespace/punctuation of tr-01717
+tr-01758,removed,exact duplicate of tr-01694
+tr-01763,removed,exact duplicate of tr-00516
+tr-01765,masked,personal data in message: phone
+tr-01769,removed,near-duplicate of tr-01460 (differs only in greeting/sign-off/contact details)
+tr-01781,masked,personal data in message: phone
+tr-01782,removed,"truncated / invalid JSON: 'k lamp"",""quantity"":6,""city"":""D'"
+tr-01783,removed,near-duplicate of tr-00008 (differs only in greeting/sign-off/contact details)
+tr-01785,removed,near-duplicate of tr-00802 (differs only in greeting/sign-off/contact details)
+tr-01790,removed,exact duplicate of tr-00226
+tr-01793,removed,test leakage: same message as te-0127 apart from greeting/sign-off/contact details
+tr-01795,removed,duplicate up to case/whitespace/punctuation of tr-01730
+tr-01800,removed,exact duplicate of tr-00110
+tr-01803,removed,duplicate up to case/whitespace/punctuation of tr-00521
+tr-01806,fixed,wrong intent label 'billing_issue' -> 'refund_request' (message wording)
+tr-01807,removed,near-duplicate of tr-00802 (differs only in greeting/sign-off/contact details)
+tr-01810,removed,near-duplicate of tr-00337 (differs only in greeting/sign-off/contact details)
+tr-01811,removed,near-duplicate of tr-01511 (differs only in greeting/sign-off/contact details)
+tr-01818,fixed,time '06:45'->'18:45'
+tr-01819,removed,non-English answer with no working and no 'Answer:' line
+tr-01824,removed,near-duplicate of tr-01308 (differs only in greeting/sign-off/contact details)
+tr-01826,removed,test leakage: same message as te-0116 apart from greeting/sign-off/contact details
+tr-01830,fixed,non-English intent label 'probleme_technique' -> 'technical_issue'
+tr-01838,removed,duplicate up to case/whitespace/punctuation of tr-01279
+tr-01841,masked,personal data in message: phone
+tr-01843,removed,exact duplicate of tr-00251
+tr-01844,removed,exact duplicate of tr-01142
+tr-01847,removed,test leakage: same message as te-0099 apart from greeting/sign-off/contact details
+tr-01848,masked,"personal data in message: email, phone, name"
+tr-01857,removed,exact duplicate of tr-01060
+tr-01858,removed,exact duplicate of tr-00195
+tr-01860,removed,exact duplicate of tr-00081
+tr-01866,removed,exact duplicate of tr-00479
+tr-01871,removed,refusal instead of an answer: 'I am unable to provide that information.'
+tr-01873,removed,exact duplicate of tr-00447
+tr-01876,removed,"truncated / invalid JSON: 'urrency"",""arguments"":{""amount""'"
+tr-01877,removed,"refusal instead of an answer: ""As an AI language model, I can't help with that request."""
+tr-01878,removed,near-duplicate of tr-00219 (differs only in greeting/sign-off/contact details)
+tr-01880,removed,duplicate up to case/whitespace/punctuation of tr-01044
+tr-01885,removed,"truncated / invalid JSON: '"":""wireless mouse"",""quantity"":'"
+tr-01886,removed,test leakage: same message as te-0156 apart from greeting/sign-off/contact details
+tr-01887,removed,near-duplicate of tr-01405 (differs only in greeting/sign-off/contact details)
+tr-01888,removed,near-duplicate of tr-00614 (differs only in greeting/sign-off/contact details)
+tr-01890,removed,near-duplicate of tr-01203 (differs only in greeting/sign-off/contact details)
+tr-01898,removed,exact duplicate of tr-01171
+tr-01901,removed,duplicate up to case/whitespace/punctuation of tr-00619
+tr-01902,removed,exact duplicate of tr-00139
+tr-01904,removed,duplicate up to case/whitespace/punctuation of tr-00487
+tr-01906,removed,near-duplicate of tr-00584 (differs only in greeting/sign-off/contact details)
+tr-01908,removed,near-duplicate of tr-01555 (differs only in greeting/sign-off/contact details)
+tr-01909,fixed,wrong intent label 'order_status' -> 'speak_to_agent' (message wording)
+tr-01911,removed,non-English answer with no working and no 'Answer:' line
+tr-01912,removed,near-duplicate of tr-00329 (differs only in greeting/sign-off/contact details)
+tr-01915,removed,duplicate up to case/whitespace/punctuation of tr-00137
+tr-01916,fixed,value does not match message: delivery_date '2027-05-26'->'2027-05-25'
+tr-01917,removed,duplicate up to case/whitespace/punctuation of tr-00046
+tr-01920,removed,"truncated / invalid JSON: 'rson"":""Bilal Iqbal"",""date"":""20'"
+tr-01924,removed,exact duplicate of tr-00654
+tr-01929,removed,exact duplicate of tr-00038
+tr-01934,removed,near-duplicate of tr-01057 (differs only in greeting/sign-off/contact details)
+tr-01939,removed,"truncated / invalid JSON: 'tation"",""quantity"":15,""city"":""'"
+tr-01940,removed,non-English answer with no working and no 'Answer:' line
+tr-01948,removed,exact duplicate of tr-01433
+tr-01951,removed,near-duplicate of tr-01572 (differs only in greeting/sign-off/contact details)
+tr-01952,fixed,value does not match message: delivery_date '2026-08-22'->'2026-08-21'
+tr-01957,removed,near-duplicate of tr-00912 (differs only in greeting/sign-off/contact details)
+tr-01965,fixed,value does not match message: delivery_date '2026-05-25'->'2026-05-24'
+tr-01966,removed,exact duplicate of tr-01323
+tr-01967,removed,near-duplicate of tr-01141 (differs only in greeting/sign-off/contact details)
+tr-01968,removed,exact duplicate of tr-00073
+tr-01971,removed,exact duplicate of tr-00214
+tr-01972,removed,wrong arithmetic in working: 'Average: 369 / 3 = 133'; answer 133 but correct is 123 (reasoning would need rewriting)
+tr-01976,removed,duplicate up to case/whitespace/punctuation of tr-00402
+tr-01978,removed,wrong arithmetic in working: 'Total: 207 - 31.05 = 174.95'; answer 174.95 but correct is 175.95 (reasoning would need rewriting)
+tr-01980,removed,"truncated / invalid JSON: 'rt_currency"",""arguments"":{""amo'"
+tr-01984,removed,near-duplicate of tr-00030 (differs only in greeting/sign-off/contact details)
+tr-01989,masked,"personal data in message: email, name"
+tr-01990,removed,near-duplicate of tr-01506 (differs only in greeting/sign-off/contact details)
+tr-01992,fixed,"non-English JSON keys ['produkt', 'menge', 'stadt', 'lieferdatum'] -> English keys"
+tr-01994,removed,duplicate up to case/whitespace/punctuation of tr-01494
+tr-01995,removed,exact duplicate of tr-01216

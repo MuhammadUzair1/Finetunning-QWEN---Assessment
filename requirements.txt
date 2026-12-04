@@ -1,0 +1,3 @@
+# Cleaning (src/clean.py), evaluation (src/evaluate.py) and the test audit use only the
+# Python standard library. matplotlib is needed for the loss plot.
+matplotlib>=3.7

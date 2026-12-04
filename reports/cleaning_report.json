@@ -1,0 +1,155 @@
+{
+  "raw_rows": 2000,
+  "kept_rows": 1577,
+  "train_rows": 1418,
+  "val_rows": 159,
+  "unique_rows_touched": 562,
+  "final_actions": {
+    "removed": 423,
+    "fixed": 88,
+    "masked": 51
+  },
+  "steps": [
+    {
+      "step": "0_schema",
+      "description": "Schema checks: unique ids, known tasks, one prompt per task shared with test.jsonl",
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "removed": 0,
+      "fixed": 0,
+      "masked": 0
+    },
+    {
+      "step": "1_test_leakage",
+      "description": "Remove rows whose user message matches a test.jsonl item (exact, normalised, or same core message)",
+      "rows_in": 2000,
+      "rows_out": 1951,
+      "removed": 49,
+      "fixed": 0,
+      "masked": 0
+    },
+    {
+      "step": "2_empty",
+      "description": "Remove rows with an empty response",
+      "rows_in": 1951,
+      "rows_out": 1936,
+      "removed": 15,
+      "fixed": 0,
+      "masked": 0
+    },
+    {
+      "step": "3_refusal",
+      "description": "Remove refusal / boilerplate responses (the task is always answerable)",
+      "rows_in": 1936,
+      "rows_out": 1921,
+      "removed": 15,
+      "fixed": 0,
+      "masked": 0
+    },
+    {
+      "step": "4_language",
+      "description": "Fix non-English intent labels / JSON keys (fixed mapping); remove non-English math answers",
+      "rows_in": 1921,
+      "rows_out": 1905,
+      "removed": 16,
+      "fixed": 33,
+      "masked": 0
+    },
+    {
+      "step": "5_truncated",
+      "description": "Remove truncated or malformed responses (invalid JSON, missing Answer line, unknown label)",
+      "rows_in": 1905,
+      "rows_out": 1845,
+      "removed": 60,
+      "fixed": 0,
+      "masked": 0
+    },
+    {
+      "step": "6_content",
+      "description": "Check every answer with the rule-based checker for its task: fix wrong labels/fields, remove wrong math",
+      "rows_in": 1845,
+      "rows_out": 1825,
+      "removed": 20,
+      "fixed": 60,
+      "masked": 0
+    },
+    {
+      "step": "7_pii",
+      "description": "Mask emails, phone numbers and contact names in the user message",
+      "rows_in": 1825,
+      "rows_out": 1825,
+      "removed": 0,
+      "fixed": 0,
+      "masked": 56
+    },
+    {
+      "step": "8_duplicates",
+      "description": "Remove exact and near duplicates, keeping the first copy (run after fixes so corrected copies match)",
+      "rows_in": 1825,
+      "rows_out": 1577,
+      "removed": 248,
+      "fixed": 0,
+      "masked": 0
+    }
+  ],
+  "kept_by_task": {
+    "math": 377,
+    "intent": 357,
+    "tool_call": 397,
+    "extraction": 446
+  },
+  "train_by_task": {
+    "intent": 321,
+    "tool_call": 357,
+    "math": 339,
+    "extraction": 401
+  },
+  "val_by_task": {
+    "tool_call": 40,
+    "intent": 36,
+    "extraction": 45,
+    "math": 38
+  },
+  "intent_label_distribution_kept": {
+    "technical_issue": 41,
+    "refund_request": 56,
+    "order_status": 54,
+    "cancel_order": 43,
+    "change_address": 53,
+    "billing_issue": 39,
+    "product_question": 32,
+    "speak_to_agent": 39
+  },
+  "rows_for_manual_review": {},
+  "detail_by_reason": {
+    "duplicate: case/whitespace/punctuation only [removed]": 62,
+    "duplicate: exact [removed]": 106,
+    "duplicate: near (greeting/sign-off/contact details) [removed]": 80,
+    "empty [removed]": 15,
+    "extraction: wrong delivery_date [fixed]": 11,
+    "extraction: wrong quantity [fixed]": 9,
+    "intent: wrong label [fixed]": 20,
+    "language [fixed]": 33,
+    "language [removed]": 16,
+    "leakage: identical [removed]": 12,
+    "leakage: normalised match [removed]": 6,
+    "leakage: same core message [removed]": 31,
+    "math: wrong arithmetic/answer [removed]": 20,
+    "pii: email, name [masked]": 10,
+    "pii: email, phone [masked]": 11,
+    "pii: email, phone, name [masked]": 20,
+    "pii: phone [masked]": 15,
+    "refusal [removed]": 15,
+    "tool_call: from/to currencies swapped [fixed]": 7,
+    "tool_call: wrong 24h time [fixed]": 5,
+    "tool_call: wrong tool name [fixed]": 8,
+    "truncated [removed]": 60
+  },
+  "sha256": {
+    "raw_train.jsonl": "b29c2eb9d420b15158dbca51127ea785410f5164d1b4adafd433488046f3396e",
+    "test.jsonl": "29c13259f337d7db0a28ebc59c5719ff3b22aeedc090b4224a92853c1c1ffc79",
+    "data/train.jsonl": "58f1a7c3a5bcbe18e03f88fda2910a875fb16095f3e573512e87b03772e0608d",
+    "data/val.jsonl": "587b4bde80c91332e37a0a472503c1c5a4efce64e0ebc3ca18e9c60bb6eff276",
+    "removed_rows.csv": "9a60a11d5c3adb0b0cdc3d8c37db4177444f0c537ca10bf502017f16dd7ec058"
+  }
+}

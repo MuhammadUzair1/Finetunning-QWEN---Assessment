@@ -1,0 +1,6 @@
+# Training and inference (src/train.py, src/predict.py). Versions are pinned for
+# reproducibility. torch is the one preinstalled on Colab/Kaggle (CUDA build).
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+matplotlib>=3.7
