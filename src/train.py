@@ -117,6 +117,9 @@ class PadCollator:
 
 def main():
     a = parse_args()
+    print(f"train.py config: batch {a.batch_size} x accum {a.grad_accum}, epochs {a.epochs}, lr {a.lr}, "
+          f"r {a.lora_r}, grad_ckpt {a.grad_checkpointing}, "
+          f"PYTORCH_CUDA_ALLOC_CONF={os.environ.get('PYTORCH_CUDA_ALLOC_CONF')}")
     set_seed(a.seed)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
