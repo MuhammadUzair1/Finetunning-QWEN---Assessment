@@ -124,8 +124,8 @@ Intent labels range from 32 (`product_question`) to 56 (`refund_request`).
 | Method | LoRA (PEFT) on all attention + MLP projections (`q,k,v,o,gate,up,down`) | Adapting the MLPs as well as attention helps with output *formats*; still only ~1.2% of the parameters |
 | Rank / alpha / dropout | r=16, alpha=32, dropout 0.05 | Plenty for four narrow, templated output formats; a higher rank adds capacity to overfit 1.4k rows |
 | Learning rate | 2e-4, cosine, 5% warmup | Standard LoRA learning rate at this scale |
-| Epochs | 3, **best checkpoint by validation loss** (eval every 10 steps) | Lets the loss curve show where overfitting starts, and keeps the best point automatically |
-| Batch | 8 × grad-accum 2 = 16 → 89 steps/epoch | Stable gradients with a small dataset |
+| Epochs | 2, **best checkpoint by validation loss** (eval every 10 steps) | A first run reached validation loss 0.006 after only 0.34 epochs (the formats are templated), so 3 epochs only added time and risk of overfitting. 2 epochs still show whether validation loss turns back up. |
+| Batch | 4 × grad-accum 4 = 16 → 89 steps/epoch | Stable gradients with a small dataset. Per-device batch 4 because the fp32 logits over the 151,936-token vocabulary dominate memory (see below) |
 | Context length | 512 | The longest training row is 197 tokens including the system prompt (median 122; longest test prompt 152), so 512 never truncates; `train.py` counts truncated rows (0) |
 | Loss | Assistant tokens only (prompt labels = -100); `<|im_end|>` is part of the target | Learn the answers, not to copy the prompts; learn to stop |
 | Precision | fp16 base, fp32 LoRA weights, fp16 mixed precision (T4 has no bf16) | |
@@ -225,7 +225,7 @@ Semantic matching with embeddings plus human review would be the next step at sc
 - **Model:** the suggested 1.5B Instruct model is strong at following formats and fits the T4.
 - **Rank:** r=16 / alpha=32 is enough for four templated formats without inviting overfitting.
 - **Learning rate:** 2e-4 is the standard for LoRA.
-- **Epochs:** 3 epochs, with the checkpoint chosen by validation loss, so the curve itself shows where to stop.
+- **Epochs:** 2 epochs, with the checkpoint chosen by validation loss. I first planned 3, but the first T4 run already had validation loss 0.006 at 0.34 epochs, so I cut it to 2.
 - **Context length:** 512, because the longest example is 197 tokens.
 
 With 2× GPU memory (e.g. an A100 40 GB or L4×2) I would:
@@ -270,7 +270,8 @@ I would not lengthen the context, because the data doesn't need it.
 1. **Phone-number regex (data profiling).** The first PII scan flagged **832 rows** as containing phone numbers. Printing the matches showed they were mostly dates (`2026-04-16`) and arithmetic (`1716 - 257.40`). The pattern was changed to require a `+` international prefix, and the result checked by looking for leftover `@`, `+digits` and `(ddd)` patterns after masking (none left).
 2. **Fuzzy-threshold leakage check.** The plan suggested a similarity threshold for near-duplicate leakage. Printing the most similar train/test pairs showed they were *different* problems (different numbers, different answers): a 0.8 threshold would have deleted 403 valid rows. It was replaced with content-level matching plus the entity-fingerprint paraphrase check (Q2).
 3. **"471 HTML rows".** An early scan reported HTML in 471 rows. Those were all `tool_call` prompts, where `<name>` in the prompt text was matched as an HTML tag. This was spotted from the count matching the number of tool_call rows exactly, and the check was corrected (0 real HTML rows).
-4. **Evaluator crash.** The first per-field accuracy for `tool_call` assumed every tool has the same argument names, and crashed on synthetic predictions. It was changed to "tool name correct" plus "all arguments correct".
+4. **Training configuration ran out of GPU memory on the T4.** The first configuration (per-device batch 8, eval batch 16) crashed with CUDA OOM at step 36 of 267, while allocating 896 MiB. That is the size of the fp32 logits for 8 sequences × ~190 tokens × the 151,936-token vocabulary. Evaluation also kept every batch's logits on the GPU, which left 2.8 GB fragmented, and steps slowed to ~10 s as the allocator thrashed. I found this from the Colab traceback. The fix: `prediction_loss_only=True`, per-device batch 4 × grad-accum 4 (same effective batch of 16, so the hyperparameters are unchanged), and `expandable_segments` in the CUDA allocator. The same log showed validation loss at 0.006 after 0.34 epochs, so I also cut the run from 3 epochs to 2.
+5. **Evaluator crash.** The first per-field accuracy for `tool_call` assumed every tool has the same argument names, and crashed on synthetic predictions. It was changed to "tool name correct" plus "all arguments correct".
 
 ---
 

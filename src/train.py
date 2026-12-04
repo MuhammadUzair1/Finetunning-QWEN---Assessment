@@ -28,6 +28,9 @@ import sys
 import time
 from pathlib import Path
 
+# Must be set before torch initialises CUDA: avoids fragmentation OOMs on a 15 GB T4
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 import torch
 import transformers
 from torch.utils.data import Dataset
@@ -48,13 +51,16 @@ def parse_args():
     p.add_argument("--train", default=str(ROOT / "data/train.jsonl"))
     p.add_argument("--val", default=str(ROOT / "data/val.jsonl"))
     p.add_argument("--out", default=str(ROOT / "outputs/qwen2.5-1.5b-lora"))
-    p.add_argument("--epochs", type=float, default=3)
+    p.add_argument("--epochs", type=float, default=2)
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--lora-r", type=int, default=16)
     p.add_argument("--lora-alpha", type=int, default=32)
     p.add_argument("--lora-dropout", type=float, default=0.05)
-    p.add_argument("--batch-size", type=int, default=8)
-    p.add_argument("--grad-accum", type=int, default=2)
+    # 4 x 4 = effective batch 16. The fp32 logits over Qwen's 151,936-token vocabulary
+    # dominate memory (~0.9 GB per 8 x 190 tokens), so the per-device batch stays small.
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--grad-accum", type=int, default=4)
+    p.add_argument("--grad-checkpointing", action="store_true", help="trade ~30%% speed for memory")
     p.add_argument("--max-len", type=int, default=512)
     p.add_argument("--warmup-ratio", type=float, default=0.05)
     p.add_argument("--weight-decay", type=float, default=0.0)
@@ -139,6 +145,9 @@ def main():
         task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
+    if a.grad_checkpointing:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
     model = get_peft_model(model, lora_cfg)
     for p in model.parameters():          # LoRA weights in fp32 for stable mixed precision
         if p.requires_grad:
@@ -152,7 +161,8 @@ def main():
         num_train_epochs=a.epochs,
         max_steps=a.max_steps,
         per_device_train_batch_size=a.batch_size,
-        per_device_eval_batch_size=a.batch_size * 2,
+        per_device_eval_batch_size=a.batch_size,
+        prediction_loss_only=True,        # don't keep eval logits on the GPU (they caused the T4 OOM)
         gradient_accumulation_steps=a.grad_accum,
         learning_rate=a.lr,
         lr_scheduler_type="cosine",
@@ -205,6 +215,7 @@ def main():
             "gradient_accumulation": a.grad_accum, "effective_batch_size": a.batch_size * a.grad_accum,
             "max_len": a.max_len, "weight_decay": a.weight_decay, "max_grad_norm": 1.0,
             "optimizer": "adamw_torch", "precision": "bf16" if bf16 else "fp16" if fp16 else "fp32",
+            "gradient_checkpointing": a.grad_checkpointing, "base_fp32": a.base_fp32,
             "seed": a.seed, "eval_every_steps": a.eval_steps,
             "checkpoint_selection": "lowest validation loss",
         },
